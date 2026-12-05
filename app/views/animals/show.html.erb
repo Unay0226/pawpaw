@@ -1,0 +1,49 @@
+<h1>犬猫プロフィール</h1>
+
+<h2><%= @animal.name %></h2>
+
+<hr>
+
+<h3>基本情報</h3>
+
+<p>
+  <strong>名前：</strong>
+  <%= @animal.name %>
+</p>
+
+<p>
+  <strong>種類：</strong>
+  <%= @animal.species %>
+</p>
+
+<p>
+  <strong>年齢：</strong>
+  <%= @animal.age %>
+</p>
+
+<h3>どんな性格？</h3>
+
+<p>
+  <%= @animal.personality %>
+</p>
+
+<hr>
+
+<h3>この子に会える場所</h3>
+
+<p>
+  <%= @animal.cafe.name %>
+</p>
+
+<p>
+  <%= @animal.cafe.address %>
+</p>
+
+<p>
+  <%= link_to "カフェの詳細を見る",
+      cafe_path(@animal.cafe) %>
+</p>
+
+<hr>
+
+<%= link_to "TOPに戻る", root_path %>

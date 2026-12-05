@@ -1,0 +1,233 @@
+<%= stylesheet_link_tag "pawpaw_result", "data-turbo-track": "reload" %>
+
+<% if @perfume.result_type == "himotoki" %>
+  <% type_name = "ひもときタイプ。" %>
+<% elsif @perfume.result_type == "tobikomi" %>
+  <% type_name = "とびこみタイプ。" %>
+<% else %>
+  <% type_name = "診断結果が見つかりません。" %>
+<% end %>
+
+<div class="ppr-page <%= @perfume.result_type == "tobikomi" ? "ppr-tobikomi" : "ppr-himotoki" %>">
+
+  <!-- 黄色い帯 -->
+  <div class="ppr-ticker">
+    その「好き」が、彼らの幸せに。
+  </div>
+
+  <!-- ミントグリーンのメイン -->
+  <main class="ppr-hero">
+
+    <!-- 右上のロゴ -->
+    <%= link_to "pAwpAw", root_path, class: "ppr-logo" %>
+
+    <!-- 左側の縦書きタイトル -->
+    <div class="ppr-title">
+
+      <span class="ppr-title-intro">
+        あなたは、
+      </span>
+
+      <h1 class="ppr-title-type">
+        <%= type_name %>
+      </h1>
+
+    </div>
+
+    <!-- 写真用スペース：あとで追加 -->
+    <div class="ppr-photo-space"></div>
+
+  
+  </main>
+
+  <!-- あなたってこんな人！ -->
+  <section class="ppr-about">
+
+    <h2 class="ppr-about-title">
+      あなたって<br>
+      こんな人！
+    </h2>
+
+   
+
+<div class="ppr-about-description">
+
+  <% if @perfume.result_type == "himotoki" %>
+
+    <p>
+      気になることがあると、その理由や背景まで知りたくなるあなた。<br>
+      物事の表面だけじゃなく、その奥にあるストーリーを大切にするタイプ！
+    </p>
+
+  <% elsif @perfume.result_type == "tobikomi" %>
+
+    <p>
+      「気になる！」と思ったら、まずは自分で体験してみたいあなた。<br>
+      新しい出会いや予想外の発見にワクワクする、好奇心旺盛タイプ！
+    </p>
+
+  <% end %>
+
+</div>
+
+
+
+  
+  </section>
+
+ 
+<!-- ==========================
+     PAW COMMENTS
+========================== -->
+
+<section class="ppr-interview">
+
+  <p class="ppr-interview-label">
+    PAW COMMENTS!
+  </p>
+
+  <h2 class="ppr-interview-title">
+    こんなこと、ない？
+  </h2>
+
+  <% if @perfume.result_type == "himotoki" %>
+    <% interview_lines = [
+      "疑問に思ったことは、つい調べてしまう？",
+      "友達の話は、まずじっくり聞きたい？",
+      "新しいことは、仕組みを理解してから挑戦したい？"
+    ] %>
+  <% else %>
+    <% interview_lines = [
+      "気になる場所を見つけると、行ってみたくなる？",
+      "誰かが困っていたら、まず何かしてあげたい？",
+      "新しいことは、実際にやってみるのが好き？"
+    ] %>
+  <% end %>
+
+  <!-- 切り替え用のラジオボタン -->
+  <% 3.times do |index| %>
+    <input
+      type="radio"
+      name="ppr-interview-choice"
+      id="ppr-interview-<%= index + 1 %>"
+      class="ppr-interview-radio"
+      <%= "checked" if index == 0 %>
+    >
+  <% end %>
+
+  <!-- 大きな写真と吹き出し -->
+  <div class="ppr-interview-stage">
+
+    <% interview_lines.each_with_index do |line, index| %>
+
+      <div class="ppr-interview-slide ppr-interview-slide-<%= index + 1 %>">
+
+        <div class="ppr-interview-photo">
+          写真<%= index + 1 %>
+        </div>
+
+        <div class="ppr-interview-bubble">
+          <p><%= line %></p>
+        </div>
+
+      </div>
+
+    <% end %>
+
+  </div>
+
+  <!-- 下に並ぶ3匹 -->
+  <div class="ppr-interview-animals">
+
+    <% 3.times do |index| %>
+
+      <label
+        for="ppr-interview-<%= index + 1 %>"
+        class="ppr-interview-animal"
+      >
+        <span>写真<%= index + 1 %></span>
+      </label>
+
+    <% end %>
+
+  </div>
+
+
+</section>
+
+<!-- ==========================
+     そんなあなたには…
+========================== -->
+
+
+<!-- ==========================
+     YOUR NEXT PAW STEP
+========================== -->
+
+<section class="ppr-recommend">
+
+  <!-- 左側：タイトルエリア -->
+  <div class="ppr-recommend-left">
+
+    <p class="ppr-recommend-label">
+      YOUR NEXT PAW STEP
+    </p>
+
+    <h2 class="ppr-recommend-title">
+      そんなあなたには…
+    </h2>
+
+    <% if @perfume.result_type == "himotoki" %>
+
+      
+    <h3 class="ppr-recommend-heading">
+      保護犬猫の知られざる<br>
+      世界をのぞいてみよう！
+    </h3>
+
+
+    <% elsif @perfume.result_type == "tobikomi" %>
+
+      <h3 class="ppr-recommend-heading">
+        保護犬猫たちに<br>
+        会いに行ってみよう！
+      </h3>
+
+    <% end %>
+
+  </div>
+
+  <!-- 右側：説明とボタン -->
+  <div class="ppr-recommend-right">
+
+    <% if @perfume.result_type == "himotoki" %>
+
+      <p class="ppr-recommend-description">
+        保護活動って、実際にはどんなことをしているんだろう？<br>
+        犬猫クイズで新しい発見を楽しもう！
+      </p>
+
+      <%= link_to "PAWマスタークイズに挑戦！ →",
+          new_quiz_path,
+          class: "ppr-recommend-button" %>
+
+    <% elsif @perfume.result_type == "tobikomi" %>
+
+      <p class="ppr-recommend-description">
+        かわいい犬猫たちとの出会いが、<br>
+        保護活動を知るきっかけになるかも。
+      </p>
+
+      <%= link_to "保護猫カフェを見てみる！ →",
+          cafes_path,
+          class: "ppr-recommend-button" %>
+
+    <% end %>
+
+  </div>
+
+</section>
+
+
+<!-- ppr-pageの終わり -->
+</div>

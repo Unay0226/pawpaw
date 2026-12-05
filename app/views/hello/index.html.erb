@@ -1,0 +1,79 @@
+<%= stylesheet_link_tag "pawpaw_home", "data-turbo-track": "reload" %>
+
+<div class="pawpaw-home">
+
+  <div class="pp-ticker">
+    その「好き」が、彼らの幸せに。
+  </div>
+
+  <header class="pp-header">
+    <%= link_to "pAwpAw", root_path, class: "pp-logo" %>
+  </header>
+
+  <main>
+
+    <!-- TOP：赤いエリア -->
+    <section class="pp-hero">
+
+      <div class="pp-hero-copy">
+
+        <h1>
+          その「好き」が、<br>
+          <span>彼らの幸せに。</span>
+        </h1>
+
+        <p class="pp-description">
+          犬猫が好き。その気持ちから始まる、
+          新しい出会いと発見。
+        </p>
+
+      </div>
+
+      <a href="#diagnosis" class="pp-scroll">
+        SCROLL ↓
+      </a>
+
+    </section>
+
+    <!-- スクロール先：診断エリア -->
+    <section id="diagnosis" class="pp-diagnosis">
+
+      <p class="pp-label">DISCOVER YOUR PAW!</p>
+
+      <h2>
+        あなたは、<br>
+        どんなPAWタイプ？
+      </h2>
+
+      <p>
+        3つの質問から、
+        あなたらしい犬猫との関わり方を見つけよう！
+      </p>
+
+      <%= link_to "診断してみにゃい？",
+          new_perfume_path,
+          class: "pp-start-button" %>
+
+                 <!-- 猫のなでなでエリア -->
+      <div class="nade-container">
+
+        <p class="nade-guide">↓ なでなでして ↓</p>
+
+        <%= image_tag "pet_cat.png",
+            class: "pet-cat-image",
+            id: "petCat",
+            draggable: false %>
+
+        <div class="heart-area" id="heartArea"></div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="pp-footer">
+    © 2026 pAwpAw
+  </footer>
+
+</div>

@@ -1,0 +1,33 @@
+<h1>pAwpAw お知らせ投稿</h1>
+
+<%= form_for @tweet do |f| %>
+
+  <div class="field">
+    <%= f.label :category, "お知らせの種類" %>
+    <%= f.select :category, [
+      ["保護カフェのお知らせ", "cafe"],
+      ["保護団体のお知らせ", "organization"]
+    ] %>
+  </div>
+
+  <!-- 今回追加する部分 -->
+  <div class="field">
+    <%= f.label :cafe_id, "どのカフェのお知らせ？" %>
+
+    <%= f.collection_select :cafe_id,
+        Cafe.order(:name),
+        :id,
+        :name,
+        { include_blank: "カフェを選択しない" } %>
+  </div>
+
+  <div class="field">
+    <%= f.label :body, "お知らせ内容" %>
+    <%= f.text_area :body, rows: 6, cols: 50 %>
+  </div>
+
+  <%= f.submit "お知らせを投稿する" %>
+
+<% end %>
+
+<%= link_to "お知らせ一覧に戻る", tweets_path %>

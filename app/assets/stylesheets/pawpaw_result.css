@@ -1,0 +1,583 @@
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap');
+
+/* ==========================
+   PAWPAW RESULT PAGE
+========================== */
+
+body:has(.ppr-page) {
+  margin: 0;
+}
+
+.ppr-page,
+.ppr-page * {
+  box-sizing: border-box;
+}
+
+.ppr-page {
+  --pp-red: #982B3E;
+  --pp-mint: #92BFB1;
+  --pp-orange: #F4AC45;
+  --pp-brown: #694A38;
+  --pp-cream: #FFF8EF;
+
+  font-family: "Zen Maru Gothic", sans-serif;
+  color: var(--pp-brown);
+}
+
+/* 黄色い帯：TOPと同じデザイン */
+
+.ppr-ticker {
+  background: var(--pp-orange);
+  color: var(--pp-brown);
+
+  padding: 11px 20px;
+  text-align: center;
+
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* ==========================
+   ミントグリーンのメイン画面
+========================== */
+
+.ppr-hero {
+  position: relative;
+
+  background: var(--pp-mint);
+
+  min-height: 850px;
+  height: calc(100vh - 44px);
+
+  overflow: hidden;
+}
+
+/* ロゴ：TOPと同じ位置・大きさ */
+
+.ppr-logo {
+  position: absolute;
+
+  top: 25px;
+  left: 6%;
+  right: auto;
+
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 35px;
+  font-weight: 400;
+  letter-spacing: -2px;
+
+  color: var(--pp-brown);
+  text-decoration: none;
+
+  z-index: 3;
+}
+
+
+/* ==========================
+   左側の縦書きタイトル
+========================== */
+
+.ppr-title {
+  position: absolute;
+
+  top: 25%;
+  left: 7%;
+
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 20px;
+
+  color: var(--pp-brown);
+  z-index: 2;
+}
+
+/* 「あなたは、」 */
+
+.ppr-title-intro {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+
+  letter-spacing: 5px;
+}
+
+/* 「ひもときタイプ。」 */
+
+.ppr-title-type {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(35px, 4vw, 55px);
+  font-weight: 400;
+  line-height: 1.4;
+
+  letter-spacing: 5px;
+  margin: 0;
+}
+
+/* ==========================
+   猫ちゃんの写真用スペース
+========================== */
+
+.ppr-photo-space {
+  position: absolute;
+
+  width: 52%;
+  height: 76%;
+
+  left: 35%;
+  bottom: 0;
+
+  /* 今は何も表示しない */
+  background: transparent;
+}
+
+/* 写真は後からここに追加 */
+
+
+/* ==========================
+   タイプ別カラー
+========================== */
+
+/* ひもときタイプ：ミントグリーン */
+.ppr-himotoki .ppr-hero {
+  background: #92BFB1;
+}
+
+/* とびこみタイプ：黄色 */
+.ppr-tobikomi .ppr-hero {
+  background: #F4AC45;
+}
+
+/* とびこみタイプのロゴと文字：茶色 */
+.ppr-tobikomi .ppr-logo,
+.ppr-tobikomi .ppr-title {
+  color: #694A38;
+}
+
+/* とびこみタイプ：上の帯を赤に変更 */
+
+.ppr-tobikomi .ppr-ticker {
+  background: #982B3E;
+  color: #FFF8EF;
+}
+
+
+/* ==========================
+   あなたってこんな人！
+========================== */
+
+.ppr-about {
+  background: var(--pp-mint);
+  color: var(--pp-brown);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 80px;
+
+  padding: 30px 8% 45px;
+}
+
+/* とびこみタイプは黄色 */
+
+.ppr-tobikomi .ppr-about {
+  background: var(--pp-orange);
+}
+
+/* 見出し */
+
+.ppr-about-title {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* 説明文 */
+
+.ppr-about-description {
+  max-width: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.ppr-about-description p {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.9;
+  margin: 0;
+}
+
+
+
+/* ==========================
+   PAW COMMENTS 最終調整
+========================== */
+
+/* インタビュー全体 */
+
+.ppr-interview {
+  --photo-color: var(--pp-mint);
+
+  background: var(--pp-cream);
+  color: var(--pp-brown);
+
+  padding: 100px 7% 45px;
+  text-align: center;
+}
+
+/* とびこみタイプの写真仮置き */
+
+.ppr-tobikomi .ppr-interview {
+  --photo-color: var(--pp-orange);
+}
+
+/* TOPのDISCOVER YOUR PAW!と同じサイズ */
+
+.ppr-interview-label {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 3px;
+
+  color: #C58422;
+  margin: 0 0 20px;
+}
+
+/* とびこみタイプの見出し色 */
+
+.ppr-tobikomi .ppr-interview-label {
+  color: var(--pp-red);
+}
+
+/* こんなこと、ない？ */
+
+.ppr-interview-title {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 60px;
+  font-weight: 700;
+
+  color: var(--pp-brown);
+  margin: 0 0 60px;
+}
+
+
+/* ==========================
+   コメント切り替え
+========================== */
+
+/* ラジオボタンは見えなくする */
+
+.ppr-interview-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* 最初はすべて非表示 */
+
+.ppr-interview-slide {
+  display: none;
+}
+
+/* 選択されたものだけ表示 */
+
+#ppr-interview-1:checked ~ .ppr-interview-stage
+.ppr-interview-slide-1,
+
+#ppr-interview-2:checked ~ .ppr-interview-stage
+.ppr-interview-slide-2,
+
+#ppr-interview-3:checked ~ .ppr-interview-stage
+.ppr-interview-slide-3 {
+  display: flex;
+}
+
+/* ==========================
+   写真と吹き出し
+========================== */
+
+.ppr-interview-stage {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ppr-interview-slide {
+  align-items: center;
+  justify-content: center;
+  gap: 100px;
+}
+
+/* 大きな写真の仮置き */
+
+.ppr-interview-photo {
+  width: 125px;
+  height: 125px;
+  flex-shrink: 0;
+
+  background: var(--photo-color);
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--pp-brown);
+}
+
+/* 吹き出し */
+
+.ppr-interview-bubble {
+  position: relative;
+  flex: 1;
+
+  background: var(--pp-cream);
+  border: 1px solid var(--pp-brown);
+  border-radius: 22px;
+
+  min-height: 125px;
+  padding: 22px 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 左側の吹き出しの先端 */
+
+.ppr-interview-bubble::before {
+  content: "";
+  position: absolute;
+
+  width: 20px;
+  height: 20px;
+
+  left: -12px;
+  top: 50%;
+
+  background: var(--pp-cream);
+
+  border-left: 1px solid var(--pp-brown);
+border-bottom: 1px solid var(--pp-brown);
+
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* 吹き出しの文字 */
+
+.ppr-interview-bubble p {
+  margin: 0;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--pp-brown);
+}
+
+
+/* ==========================
+   下の3匹
+========================== */
+
+.ppr-interview-animals {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+
+  margin-top: 30px;
+}
+
+.ppr-interview-animal {
+  width: 80px;
+  padding: 0;
+
+  display: block;
+  cursor: pointer;
+
+  background: transparent;
+  border: none;
+}
+
+/* 小さな写真の仮置き */
+
+.ppr-interview-animal span {
+  width: 65px;
+  height: 65px;
+
+  margin: 0 auto;
+
+  background: var(--photo-color);
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--pp-brown);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* 写真下の線を削除 */
+
+.ppr-interview-animal::after {
+  content: none;
+}
+
+/* キーボード操作時の目印 */
+
+.ppr-interview-animal:focus-visible {
+  outline: 2px solid var(--pp-brown);
+  outline-offset: 4px;
+}
+
+
+/* ==========================
+   YOUR NEXT PAW STEP
+========================== */
+
+/* セクション全体：左右2カラム */
+
+.ppr-recommend {
+  background: var(--pp-brown);
+  color: var(--pp-cream);
+
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 70px;
+
+  text-align: left;
+  padding: 90px 6% 110px;
+}
+
+/* 左右のエリア */
+
+.ppr-recommend-left,
+.ppr-recommend-right {
+  min-width: 0;
+}
+
+/* YOUR NEXT PAW STEP：両タイプとも黄色 */
+
+.ppr-recommend-label {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 3px;
+
+  color: var(--pp-orange);
+  background: transparent;
+
+  margin: 0 0 25px;
+}
+
+/* そんなあなたには…：小さめ */
+
+.ppr-recommend-title {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  color: var(--pp-cream);
+  margin: 0 0 30px;
+}
+
+/* メイン見出し：一番大きく */
+
+.ppr-recommend-heading {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(34px, 3.8vw, 66px);
+  font-weight: 400;
+  line-height: 1.5;
+
+  color: var(--pp-cream);
+  margin: 0;
+}
+
+/* 右側の説明文 */
+
+.ppr-recommend-description {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 2;
+
+  color: var(--pp-cream);
+  margin: 0 0 40px;
+}
+
+/* カフェ・クイズへ進むボタン */
+
+.ppr-recommend-button {
+  display: inline-block;
+
+  background: var(--pp-mint);
+  color: var(--pp-brown);
+
+  padding: 20px 40px;
+  border-radius: 100px;
+
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  text-decoration: none;
+
+  transition: transform 0.2s;
+}
+
+.ppr-recommend-button:hover {
+  transform: translateY(-3px);
+}
+
+/* とびこみタイプ：黄色のボタン */
+
+.ppr-tobikomi .ppr-recommend-button {
+  background: var(--pp-orange);
+}
+
+/* スマホ・小さい画面 */
+
+@media (max-width: 900px) {
+
+  .ppr-recommend {
+    grid-template-columns: 1fr;
+    gap: 35px;
+
+    padding: 70px 7% 85px;
+  }
+
+  .ppr-recommend-title {
+    font-size: 24px;
+  }
+
+  .ppr-recommend-heading {
+    font-size: clamp(30px, 6vw, 48px);
+  }
+
+  .ppr-recommend-description {
+    font-size: 18px;
+    margin-bottom: 30px;
+  }
+
+  .ppr-recommend-button {
+    max-width: 100%;
+    padding: 17px 25px;
+    font-size: 16px;
+  }
+}

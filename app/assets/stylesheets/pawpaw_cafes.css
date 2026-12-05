@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap');
+
+/* ==========================
+   PAWPAW CAFE LIST
+========================== */
+
+body:has(.ppc-page) {
+  margin: 0;
+}
+
+.ppc-page,
+.ppc-page * {
+  box-sizing: border-box;
+}
+
+.ppc-page {
+  --pp-red: #982B3E;
+  --pp-orange: #F4AC45;
+  --pp-brown: #694A38;
+  --pp-cream: #FFF8EF;
+  --pp-gray: #D9D6D6;
+
+  font-family: "Zen Maru Gothic", sans-serif;
+  color: var(--pp-brown);
+  background: var(--pp-cream);
+}
+
+/* 上の帯 */
+
+.ppc-ticker {
+  background: var(--pp-red);
+  color: var(--pp-cream);
+  text-align: center;
+  padding: 11px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* メインビジュアル */
+
+.ppc-hero {
+  background: var(--pp-orange);
+  padding: 25px 6% 100px;
+}
+
+.ppc-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ppc-logo {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 35px;
+  letter-spacing: -2px;
+  color: var(--pp-brown);
+  text-decoration: none;
+}
+
+.ppc-hero-label,
+.ppc-section-label {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.ppc-hero-label {
+  color: var(--pp-red);
+}
+
+.ppc-hero-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 50px;
+  margin-top: 105px;
+}
+
+.ppc-hero-content h1 {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(48px, 6vw, 100px);
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.ppc-hero-content p {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 2;
+  margin: 0 0 10px;
+}
+
+/* 店舗検索 */
+
+.ppc-search-section {
+  padding: 95px 6%;
+}
+
+.ppc-section-label {
+  color: var(--pp-red);
+  margin: 0 0 18px;
+}
+
+.ppc-search-section h2,
+.ppc-list-section h2 {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 400;
+  margin: 0 0 40px;
+}
+
+.ppc-search-form {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+}
+
+.ppc-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 25px;
+  border: 2px solid var(--pp-brown);
+  border-radius: 8px;
+  background: white;
+
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 18px;
+}
+
+.ppc-search-button {
+  background: var(--pp-red);
+  color: var(--pp-cream);
+
+  border: none;
+  border-radius: 8px;
+
+  width: 68px;
+  min-width: 68px;
+  height: 68px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+}
+
+.ppc-search-button:hover {
+  background: var(--pp-brown);
+}
+
+
+.ppc-reset-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--pp-red);
+  font-weight: 700;
+}
+
+/* 店舗一覧 */
+
+.ppc-list-section {
+  padding: 75px 6% 120px;
+  border-top: 1px solid var(--pp-gray);
+}
+
+.ppc-cafe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+}
+
+.ppc-cafe-card {
+  border: 1px solid var(--pp-gray);
+  background: white;
+  overflow: hidden;
+}
+
+/* 写真の仮置き */
+
+.ppc-cafe-photo {
+  height: 300px;
+  background: var(--pp-gray);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--pp-brown);
+}
+
+/* 店舗情報 */
+
+.ppc-cafe-info {
+  padding: 30px;
+}
+
+.ppc-cafe-label {
+  color: var(--pp-red);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin: 0 0 15px;
+}
+
+.ppc-cafe-info h3 {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+
+.ppc-cafe-address {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 15px;
+}
+
+.ppc-cafe-description {
+  font-size: 16px;
+  line-height: 1.9;
+  margin: 0 0 30px;
+}
+
+.ppc-cafe-link {
+  color: var(--pp-red);
+  font-size: 17px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.ppc-cafe-link:hover {
+  text-decoration: underline;
+}
+
+.ppc-empty-message {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* 小さい画面 */
+
+@media (max-width: 800px) {
+
+  .ppc-hero {
+    padding-bottom: 70px;
+  }
+
+  .ppc-hero-content {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 70px;
+    gap: 25px;
+  }
+
+  .ppc-hero-content p {
+    font-size: 17px;
+  }
+
+  .ppc-hero-label {
+    font-size: 10px;
+  }
+
+  .ppc-search-form {
+  flex-direction: row;
+  }
+
+  .ppc-cafe-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ppc-cafe-photo {
+    height: 240px;
+  }
+}

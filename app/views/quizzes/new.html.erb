@@ -1,0 +1,174 @@
+
+<%= stylesheet_link_tag "pawpaw_quiz", "data-turbo-track": "reload" %>
+
+<div class="ppq-topbar">
+  その「好き」が、彼らの幸せに。
+</div>
+
+<header class="ppq-header">
+  <%= link_to "pAwpAw", root_path, class: "ppq-logo" %>
+</header>
+
+<div class="ppq-page">
+<h1>PAWマスタークイズ</h1>
+
+
+<p>あなたは犬猫のこと、どれくらい知ってる？</p>
+<p>全5問！○か×で答えよう！</p>
+
+<% if @quiz.errors.any? %>
+  <p>回答を確認してください。</p>
+  <ul>
+    <% @quiz.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @quiz do |form| %>
+
+  <div class="ppq-progress">
+    <span id="ppq-progress-text">Q1 / 5</span>
+  </div>
+
+  <div class="ppq-cat-area">
+  <div class="ppq-cat-speech">
+    第1問！
+  </div>
+
+
+<div class="ppq-cat-image">
+  <%= image_tag "pawpaw_quiz_cat.png", alt: "クイズの案内役の猫ちゃん", class: "ppq-cat-photo" %>
+</div>
+
+</div> <!-- ppq-cat-area を閉じる -->
+
+<section class="ppq-question" data-step="1">
+    <h2>第1問</h2>
+    <h3>犬がしっぽを振っているときは、必ず喜んでいる？</h3>
+
+    <%= form.radio_button :answer1, "O", required: true %>
+    <%= form.label :answer1, "○", value: "O" %>
+
+    <%= form.radio_button :answer1, "X", required: true %>
+    <%= form.label :answer1, "×", value: "X" %>
+  </section>
+
+  <hr>
+
+  <section class="ppq-question" data-step="2">
+    <h2>第2問</h2>
+    <h3>猫の前足と後ろ足では、指の本数は同じ？</h3>
+
+    <%= form.radio_button :answer2, "O", required: true %>
+    <%= form.label :answer2, "○", value: "O" %>
+
+    <%= form.radio_button :answer2, "X", required: true %>
+    <%= form.label :answer2, "×", value: "X" %>
+  </section>
+
+  <hr>
+
+  <section class="ppq-question" data-step="3">
+    <h2>第3問</h2>
+    <h3>犬にも献血があり、ほかの犬の命を救うことができる？</h3>
+
+    <%= form.radio_button :answer3, "O", required: true %>
+    <%= form.label :answer3, "○", value: "O" %>
+
+    <%= form.radio_button :answer3, "X", required: true %>
+    <%= form.label :answer3, "×", value: "X" %>
+  </section>
+
+  <hr>
+
+  <section class="ppq-question" data-step="4">
+    <h2>第4問</h2>
+    <h3>保護犬猫を応援する方法は、里親になることだけ？</h3>
+
+    <%= form.radio_button :answer4, "O", required: true %>
+    <%= form.label :answer4, "○", value: "O" %>
+
+    <%= form.radio_button :answer4, "X", required: true %>
+    <%= form.label :answer4, "×", value: "X" %>
+  </section>
+
+  <hr>
+
+  <section class="ppq-question" data-step="5">
+    <h2>第5問</h2>
+    <h3>犬は人間のように夢を見ることがある？</h3>
+
+    <%= form.radio_button :answer5, "O", required: true %>
+    <%= form.label :answer5, "○", value: "O" %>
+
+    <%= form.radio_button :answer5, "X", required: true %>
+    <%= form.label :answer5, "×", value: "X" %>
+  </section>
+
+  <hr>
+
+ 
+<div class="ppq-actions">
+  <button type="button" id="ppq-prev">← 前の問題</button>
+  <button type="button" id="ppq-next">次の問題へ →</button>
+
+  <%= form.submit "結果を見る！", id: "ppq-submit" %>
+</div>
+
+
+<% end %>
+
+</div>
+
+<script>
+  document.addEventListener("turbo:load", () => {
+    const questions = [...document.querySelectorAll(".ppq-question")];
+    const prev = document.getElementById("ppq-prev");
+    const next = document.getElementById("ppq-next");
+    const submit = document.getElementById("ppq-submit");
+
+    if (!questions.length || !prev || !next || !submit) return;
+    if (next.dataset.ready === "true") return;
+    next.dataset.ready = "true";
+
+    let current = 0;
+
+    next.closest("form").querySelectorAll("hr").forEach(hr => {
+      hr.hidden = true;
+    });
+
+    function showQuestion() {
+      document.getElementById("ppq-progress-text").textContent = `Q${current + 1} / ${questions.length}`;
+
+      questions.forEach((question, index) => {
+        question.hidden = index !== current;
+      });
+
+      prev.hidden = current === 0;
+      next.hidden = current === questions.length - 1;
+      submit.hidden = current !== questions.length - 1;
+    }
+
+    next.addEventListener("click", () => {
+      const selected = questions[current].querySelector(
+        'input[type="radio"]:checked'
+      );
+
+      if (!selected) {
+        alert("○か×を選んでね！");
+        return;
+      }
+
+      current++;
+      showQuestion();
+    });
+
+    prev.addEventListener("click", () => {
+      current--;
+      showQuestion();
+    });
+
+    showQuestion();
+  });
+</script>

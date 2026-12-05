@@ -1,0 +1,142 @@
+<%= stylesheet_link_tag "pawpaw_cafes", "data-turbo-track": "reload" %>
+
+<div class="ppc-page">
+
+  <!-- 上の帯 -->
+  <div class="ppc-ticker">
+    その「好き」が、彼らの幸せに。
+  </div>
+
+  <!-- メインビジュアル -->
+  <header class="ppc-hero">
+
+    <div class="ppc-hero-top">
+      <%= link_to "pAwpAw", root_path, class: "ppc-logo" %>
+    </div>
+
+    <div class="ppc-hero-content">
+
+      <h1>会いに行こう。</h1>
+
+      <p>
+     「かわいい！」の先へ。<br>
+     保護犬猫たちとの新しい出会いを探そう。
+      </p>
+
+    </div>
+
+  </header>
+
+  <!-- 店舗検索 -->
+  <section class="ppc-search-section">
+
+    <p class="ppc-section-label">
+      FIND YOUR PAW PLACE
+    </p>
+
+    <h2>カフェを探す。</h2>
+
+    <%= form_with url: cafes_path,
+                  method: :get,
+                  local: true,
+                  class: "ppc-search-form" do |f| %>
+
+      <%= f.search_field :q,
+          value: params[:q],
+          placeholder: "店名・地域を入力",
+          class: "ppc-search-input",
+          aria: { label: "店名・地域で検索" } %>
+
+      <%= f.button type: "submit",
+    class: "ppc-search-button",
+    aria: { label: "検索する" } do %>
+
+  <svg
+    width="26"
+    height="26"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="11" cy="11" r="7"></circle>
+    <path d="M20 20l-4-4"></path>
+  </svg>
+
+<% end %>
+
+
+    <% end %>
+
+    <% if params[:q].present? %>
+      <%= link_to "すべての店舗を表示",
+          cafes_path,
+          class: "ppc-reset-link" %>
+    <% end %>
+
+  </section>
+
+  <!-- 店舗一覧 -->
+  <section class="ppc-list-section">
+
+    <p class="ppc-section-label">
+      MEET THE CAFES
+    </p>
+
+    <h2>保護犬猫カフェ一覧</h2>
+
+    <% if @cafes.any? %>
+
+      <div class="ppc-cafe-grid">
+
+        <% @cafes.each do |cafe| %>
+
+          <article class="ppc-cafe-card">
+
+            <!-- 写真は後日ここに追加 -->
+            <div class="ppc-cafe-photo">
+              PHOTO COMING SOON
+            </div>
+
+            <div class="ppc-cafe-info">
+
+              <p class="ppc-cafe-label">
+                RESCUE CAFE
+              </p>
+
+              <h3><%= cafe.name %></h3>
+
+              <p class="ppc-cafe-address">
+                <%= cafe.address %>
+              </p>
+
+              <p class="ppc-cafe-description">
+                <%= cafe.description %>
+              </p>
+
+              <%= link_to "お店を見てみる →",
+                  cafe_path(cafe),
+                  class: "ppc-cafe-link" %>
+
+            </div>
+
+          </article>
+
+        <% end %>
+
+      </div>
+
+    <% else %>
+
+      <p class="ppc-empty-message">
+        該当する店舗が見つかりませんでした。
+      </p>
+
+    <% end %>
+
+  </section>
+
+</div>

@@ -1,0 +1,206 @@
+<%= stylesheet_link_tag "pawpaw_cafe_detail", "data-turbo-track": "reload" %>
+
+<div class="ppd-page">
+
+  <div class="ppd-ticker">
+    その「好き」が、彼らの幸せに。
+  </div>
+
+  <!-- 雑誌風ファーストビュー -->
+  <header class="ppd-hero">
+
+
+    <div class="ppd-hero-top">
+      <%= link_to "pAwpAw", root_path, class: "ppd-logo" %>
+
+     <span class="ppd-issue">
+     CAFE 01
+     </span>
+    </div>
+
+    <div class="ppd-hero-layout">
+
+      <div class="ppd-hero-copy">
+
+        <h1><%= @cafe.name %></h1>
+
+<p class="ppd-hero-subtitle">
+  一緒に暮らせなくても、猫たちの力になれる。<br>
+  ここで猫たちと過ごすひとときが、保護猫たちの支えになります。<br>
+  ゆったりとしたお時間をお過ごしください。
+</p>
+
+
+        </div>
+    </div>
+
+  </header>
+
+  <!-- 店舗の基本情報 -->
+  <section class="ppd-info">
+
+<div class="ppd-info-layout">
+  <div class="ppd-info-content">
+
+
+<div class="ppd-info-heading">
+  <h2>小さな保護猫カフェ 香</h2>
+</div>
+
+
+    <dl class="ppd-info-list">
+
+      
+<div class="ppd-info-row">
+  <dt>住所</dt>
+  <dd>
+    〒213-0032 神奈川県川崎市高津区久地1丁目9−9<br>
+    川崎市「梅林」バス停 徒歩1分
+  </dd>
+</div>
+
+
+<div class="ppd-info-row">
+  <dt>営業日</dt>
+  <dd>
+    毎週土曜日 11:00〜18:00<br>
+    ※予約優先・不定休
+  </dd>
+</div>
+
+
+     
+
+<div class="ppd-info-row">
+  <dt>料金</dt>
+  <dd>
+    最初の20分<br>
+    大人 440円 ／ 中高生 440円<br><br>
+
+    以降10分ごと<br>
+    大人 165円 ／ 中高生 110円<br><br>
+  </dd>
+</div>
+
+   
+    </dl>
+
+<div class="ppd-info-cat">
+  <%= image_tag "cafe_photos/kaori_cat.png",
+      alt: "保護猫カフェ香の猫ちゃん",
+      width: 180 %>
+</div>
+
+
+  </div>
+
+  
+<div class="ppd-info-photo">
+
+  <div class="ppd-interior-photo">
+    <%= image_tag "cafe_photos/kaori_interior_fixed.jpg",
+        alt: "小さな保護猫カフェ 香の店内" %>
+  </div>
+
+  <%= image_tag "cafe_photos/kaori_exterior_fixed.jpg",
+      alt: "小さな保護猫カフェ 香の外観" %>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+  <!-- お店の紹介 -->
+ 
+<section class="ppd-about">
+
+  <div class="ppd-about-bubble">
+   
+
+<p>
+  おっとりした子を眺めたり、元気な子とおもちゃで遊んだり。十猫十色の楽しさがある場所！
+</p>
+<p>
+  お店の人も優しくて、ねこたちの性格や普段の様子をたくさん教えてくれるんだ♪
+</p>
+
+
+  </div>
+
+</section>
+
+
+
+<!-- ==========================
+     CAT PORTRAITS
+========================== -->
+
+<section class="ppd-cat-gallery">
+
+  <p class="ppd-cat-kicker">
+    CAT PORTRAITS!
+  </p>
+
+  <h2>この子たちに、会えるかも。</h2>
+
+  <div class="ppd-cat-grid">
+
+    <% (1..8).each do |number| %>
+
+      <figure class="ppd-cat-photo">
+
+        <%= image_tag(
+          format("cats/cat_%02d.png", number),
+          alt: "猫ちゃんの証明写真 #{number}",
+          loading: "lazy"
+        ) %>
+
+      </figure>
+
+    <% end %>
+
+  </div>
+
+</section>
+
+
+<section class="ppd-news">
+<h2>このカフェからのお知らせ</h2>
+
+<% cafe_tweets = @cafe.tweets.where(category: "cafe").order(created_at: :desc) %>
+
+<% if cafe_tweets.any? %>
+
+ <% cafe_tweets.each do |tweet| %>
+  <div class="ppd-news-card">
+      <p><%= tweet.body %></p>
+      <p>
+        投稿日：
+        <%= tweet.created_at.strftime("%Y年%m月%d日") %>
+      </p>
+
+<% if current_user.likes.exists?(tweet_id: tweet.id) %>
+  <%= button_to "♥ いいね済み（#{tweet.likes.count}）",
+      tweet_like_path(tweet), method: :delete %>
+<% else %>
+  <%= button_to "♡ いいね（#{tweet.likes.count}）",
+      tweet_like_path(tweet), method: :post %>
+<% end %>
+
+    </div>
+  <% end %>
+
+<% else %>
+
+  <p>現在、このカフェからのお知らせはありません。</p>
+
+<% end %>
+
+</section>
+
+
+<%= link_to "店舗一覧に戻る", cafes_path %>
+</div>

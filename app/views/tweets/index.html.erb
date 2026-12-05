@@ -1,0 +1,57 @@
+<% if @category == "cafe" %>
+  <h1>保護カフェのお知らせ</h1>
+<% elsif @category == "organization" %>
+  <h1>保護団体のお知らせ</h1>
+<% else %>
+  <h1>お知らせ一覧</h1>
+<% end %>
+
+<p>
+  <%= link_to "保護カフェ", tweets_path(category: "cafe") %> |
+  <%= link_to "保護団体", tweets_path(category: "organization") %> |
+  <%= link_to "すべてのお知らせ", tweets_path %>
+</p>
+
+<%= link_to "新しいお知らせを投稿する", new_tweet_path %>
+
+<hr>
+
+<% if @tweets.any? %>
+  
+<% @tweets.each do |tweet| %>
+  <div>
+    <p><%= tweet.body %></p>
+
+    <small>
+      投稿日時：<%= tweet.created_at.strftime("%Y/%m/%d %H:%M") %>
+    </small>
+
+
+<% if tweet.category == "cafe" && tweet.cafe.present? %>
+  <p>
+    カフェ名：<%= tweet.cafe.name %>
+  </p>
+
+  <p>
+    <%= link_to "このカフェの詳細を見る", cafe_path(tweet.cafe) %>
+  </p>
+<% end %>
+
+
+    <% if current_user.likes.exists?(tweet_id: tweet.id) %>
+      <%= button_to "♥ いいねを取り消す", tweet_like_path(tweet), method: :delete %>
+    <% else %>
+      <%= button_to "♡ いいね", tweet_like_path(tweet), method: :post %>
+    <% end %>
+
+  </div>
+  <hr>
+<% end %>
+
+<% else %>
+  <p>まだお知らせはありません。</p>
+<% end %>
+
+<footer>
+  <small>© 2026 pAwpAw</small>
+</footer>
