@@ -115,27 +115,29 @@ body:has(.ppq-page) {
 .ppq-topbar {
   background: #F4AC45;
   color: #694A38;
+  padding: 11px 20px;
   text-align: center;
-  padding: 11px 16px;
   font-family: "Zen Maru Gothic", sans-serif;
   font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 1.5px;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
+
 
 /* ミントグリーン上のロゴエリア */
 .ppq-header {
   background: #92BFB1;
-  padding: 26px 6% 8px;
+  padding: 25px 6% 0;
 }
+
 
 /* pAwpAwロゴ */
 .ppq-logo {
   font-family: "Dela Gothic One", sans-serif;
-  font-size: 30px;
-  font-weight: 900;
+  font-size: 35px;
+  font-weight: 400;
+  letter-spacing: -2px;
   color: #694A38;
   text-decoration: none;
-  line-height: 1.2;
 }
 

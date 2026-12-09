@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   
-resources :cafes, only: [:index, :show]
+resources :cafes, only: [:index, :new, :create, :show]
 
   devise_for :users
   
@@ -11,9 +11,10 @@ root 'hello#index'
 
  
 
-resources :tweets, only: [:index, :new, :create] do
-resource :like, only: [:create, :destroy]
+resources :tweets do
+  resource :like, only: [:create, :destroy]
 end
+
 resources :perfumes, only: [:new, :create, :show]
  resources :quizzes, only: [:new, :create, :show]
 

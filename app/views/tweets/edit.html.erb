@@ -1,0 +1,8 @@
+<h1>投稿編集</h1>
+
+<%= form_with model: @tweet do |f| %>
+  <%= f.label :body, "投稿内容" %>
+  <%= f.text_area :body %>
+
+  <%= f.submit "更新する" %>
+<% end %>
