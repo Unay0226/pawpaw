@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_064623) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_085536) do
   create_table "animals", force: :cascade do |t|
     t.integer "cafe_id", null: false
     t.string "name"
@@ -29,6 +29,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_064623) do
     t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "fee"
+    t.text "access"
+    t.text "activity"
+    t.text "cat_images"
   end
 
   create_table "likes", force: :cascade do |t|

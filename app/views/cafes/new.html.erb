@@ -1,0 +1,22 @@
+<h1>団体の新規登録</h1>
+
+<%= form_with model: @cafe do |f| %>
+  <div>
+    <%= f.label :name, "団体名" %>
+    <%= f.text_field :name, placeholder: "団体名を入力" %>
+  </div>
+
+  <div>
+    <%= f.label :address, "場所" %>
+    <%= f.text_field :address, placeholder: "活動場所・住所を入力" %>
+  </div>
+
+  <div>
+    <%= f.label :description, "内容" %>
+    <%= f.text_area :description, placeholder: "団体の活動内容や紹介を入力" %>
+  </div>
+
+  <%= f.submit "登録する" %>
+<% end %>
+
+<%= link_to "一覧に戻る", cafes_path %>
