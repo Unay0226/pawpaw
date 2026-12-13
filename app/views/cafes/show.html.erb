@@ -169,6 +169,7 @@
 
 <section class="ppd-news">
 <h2>このカフェからのお知らせ</h2>
+<%= link_to "お知らせ・投稿を作成する", new_shop_path %>
 
 <% cafe_tweets = @cafe.tweets.where(category: "cafe").order(created_at: :desc) %>
 

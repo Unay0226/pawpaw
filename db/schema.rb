@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_04_065647) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_064623) do
   create_table "animals", force: :cascade do |t|
     t.integer "cafe_id", null: false
     t.string "name"
@@ -64,6 +64,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_04_065647) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_quizzes_on_user_id"
+  end
+
+  create_table "shops", force: :cascade do |t|
+    t.text "body"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "tweets", force: :cascade do |t|

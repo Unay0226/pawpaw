@@ -1,0 +1,13 @@
+<h1>投稿一覧</h1>
+
+<%= link_to "新規投稿", new_shop_path %>
+
+<% @shops.each do |shop| %>
+  <div>
+    <p><%= shop.body %></p>
+
+    <%= link_to "詳細", shop_path(shop) %>
+    <%= link_to "編集", edit_shop_path(shop) %>
+    <%= button_to "削除", shop_path(shop), method: :delete %>
+  </div>
+<% end %>

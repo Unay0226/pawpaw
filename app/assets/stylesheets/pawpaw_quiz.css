@@ -2,21 +2,33 @@
 
 /* PAWマスタークイズ */
 
+
+
 .ppq-page {
   background: #92BFB1;
   color: #694A38;
-  min-height: 100vh;
-  padding: 70px 6% 100px;
+  min-height: 0;
+  padding: 16px 40px 20px;
   box-sizing: border-box;
   font-family: "Zen Maru Gothic", sans-serif;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
 }
 
-.ppq-page h1 {
+
+
+
+.ppq-header h1 {
   color: #694A38;
   font-family: "Dela Gothic One", sans-serif;
-  font-size: clamp(32px, 4vw, 52px);
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 400;
+  letter-spacing: -1.5px;
   line-height: 1.4;
+  margin: 0 0 16px;
 }
+
 
 .ppq-page h2,
 .ppq-page h3 {
@@ -25,12 +37,10 @@
 
 body:has(.ppq-page) {
   margin: 0;
-}
-
-.ppq-page {
-  background-color: #92BFB1;
   min-height: 100vh;
-  padding: 60px 40px;
+  display: flex;
+  flex-direction: column;
+  background: #694A38;
 }
 
 .ppq-inner {
@@ -49,23 +59,19 @@ body:has(.ppq-page) {
   align-items: flex-start;
 }
 
+
 .ppq-cat-image {
   width: 100%;
   max-width: 320px;
   height: auto;
-  display: block;
+  display: flex;
+  justify-content: center;
+  position: relative;
 }
+
 
 .ppq-content {
   width: 68%;
-}
-
-
-/* 猫ちゃんの画像サイズ */
-.ppq-cat-image {
-  width: 100%;
-  display: flex;
-  justify-content: center;
 }
 
 .ppq-cat-photo {
@@ -78,16 +84,21 @@ body:has(.ppq-page) {
 /* PC画面では左に猫、右に問題 */
   .ppq-page form {
     display: grid;
-    grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+   grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px 0;
     align-items: center;
   }
 
-  .ppq-progress {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
+ .ppq-progress {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  text-align: right;
+  padding-right: 70px;
 
+  font-family: "Dela Gothic One", sans-serif;
+ font-size: 36px;
+  color: #694A38;
+}
   .ppq-cat-area {
     grid-column: 1;
     grid-row: 2 / 4;
@@ -98,12 +109,14 @@ body:has(.ppq-page) {
     grid-column: 2;
     grid-row: 2;
     min-width: 0;
+    text-align: center;
   }
 
   .ppq-actions {
-    grid-column: 2;
-    grid-row: 3;
-  }
+  grid-column: 3;
+  grid-row: 3;
+  text-align: center;
+}
 
 
 
@@ -125,10 +138,12 @@ body:has(.ppq-page) {
 
 
 /* ミントグリーン上のロゴエリア */
+
 .ppq-header {
-  background: #92BFB1;
-  padding: 25px 6% 0;
+  background: #FFF8EF;
+  padding: 25px 6% 24px;
 }
+
 
 
 /* pAwpAwロゴ */
@@ -139,5 +154,349 @@ body:has(.ppq-page) {
   letter-spacing: -2px;
   color: #694A38;
   text-decoration: none;
+}
+
+/* 肉球で回答するボタン */
+.ppq-question .ppq-paw-choice {
+  position: absolute;
+  bottom: -65px;
+
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-start;
+
+  width: 240px;
+  height: 330px;
+  padding: 0;
+  margin: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 24px;
+  color: #694A38;
+
+  cursor: pointer;
+  z-index: 2;
+}
+
+
+/* 犬猫の手 */
+
+.ppq-paw-choice img {
+  display: block;
+  width: 100%;
+  height: 290px;
+  object-fit: contain;
+}
+
+/* ○×の文字 */
+
+.ppq-paw-choice span {
+  position: absolute;
+  top: 145px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 38px;
+  color: #FFF8EF;
+  text-shadow: 0 2px 4px #694A38;
+
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 選んだ肉球だけ、ぴょこんと上がる */
+.ppq-question input[type="radio"]:checked + .ppq-paw-choice {
+  background: transparent;
+  border-color: transparent;
+  transform: translateY(-18px) scale(1.06);
+}
+
+/* 小さいラジオボタンを画面から隠す */
+.ppq-question input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* キーボード操作時は選択位置を表示 */
+.ppq-question input[type="radio"]:focus-visible + .ppq-paw-choice {
+  outline: 2px dashed #694A38;
+  outline-offset: 4px;
+}
+
+/* 右側の犬ちゃんエリア */
+.ppq-dog-area {
+  grid-column: 3;
+grid-row: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.ppq-dog-placeholder {
+  color: #694A38;
+  font-size: 20px;
+  font-weight: 900;
+  text-align: center;
+}
+
+
+/* タイトル下の説明文 */
+.ppq-intro {
+  color: #694A38;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+
+/* フッター */
+
+.ppq-footer {
+  background: #694A38;
+  color: #FFF8EF;
+  padding: 14px 35px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-family: "Zen Maru Gothic", sans-serif;
+  position: relative;
+z-index: 3;
+}
+
+
+.ppq-footer-logo {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 25px;
+  color: #FFF8EF;
+  text-decoration: none;
+  letter-spacing: -2px;
+}
+
+
+/* 猫の手：中央の左 */
+.ppq-question input[value="O"] + .ppq-paw-choice {
+left: calc(50% - 255px);
+}
+
+/* 犬の手：中央の右 */
+.ppq-question input[value="X"] + .ppq-paw-choice {
+  left: calc(50% + 15px);
+}
+
+/* ロゴとクイズタイトルを横並びに */
+ 
+.ppq-header-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+}
+
+/* ロゴは左側 */
+.ppq-header-main .ppq-logo {
+  grid-column: 1;
+  justify-self: start;
+}
+
+/* タイトルと説明文は中央 */
+.ppq-header-title {
+  grid-column: 2;
+  text-align: center;
+}
+
+
+/* 中央の問題文 */
+.ppq-question h3 {
+  position: relative;
+  left: 50%;
+  translate: -50% 0;
+
+  width: 680px;
+  max-width: calc(100vw - 48px);
+  box-sizing: border-box;
+
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: clamp(28px, 2.9vw, 40px);
+  font-weight: 900;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+  text-align: center;
+  color: #694A38;
+  margin: 0 0 24px;
+}
+
+
+
+/* ==========================
+   流れるクイズテロップ
+========================== */
+
+.ppq-marquee {
+  position: relative;
+  transform: translateY(-70px);
+width: min(760px, calc(100vw - 40px));
+left: 50%;
+margin-left: 0;
+translate: -50% 0;
+  overflow: hidden;
+  box-sizing: border-box;
+padding: 1px;
+  margin: 0 0 24px;
+
+  background: #694A38;
+
+  /* 角を斜めにカット */
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px),
+    0 14px
+  );
+}
+
+/* クリーム色の内側 */
+
+.ppq-marquee::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: #FFF8EF;
+
+
+clip-path: polygon(
+  13.4px 0,
+  calc(100% - 13.4px) 0,
+  100% 13.4px,
+  100% calc(100% - 13.4px),
+  calc(100% - 13.4px) 100%,
+  13.4px 100%,
+  0 calc(100% - 13.4px),
+  0 13.4px
+);
+}
+
+
+/* 横に流れる文字 */
+.ppq-marquee-track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  animation: ppq-scroll 16s linear infinite;
+}
+
+.ppq-marquee-track span {
+  flex-shrink: 0;
+  padding: 6px 24px;
+  white-space: nowrap;
+
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #694A38;
+}
+
+@keyframes ppq-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* 動きを減らす設定にも対応 */
+@media (prefers-reduced-motion: reduce) {
+  .ppq-marquee-track {
+    animation: none;
+  }
+}
+
+/* 問題番号は流れるテロップに表示する */
+.ppq-question h2 {
+  display: none;
+}
+
+/* 次の問題へ・前の問題・結果ボタン */
+.ppq-actions button,
+.ppq-actions input[type="submit"] {
+  background: #F4AC45;
+  color: #694A38;
+  border: none;
+  border-radius: 999px;
+  padding: 15px 30px;
+
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ppq-actions button:hover,
+.ppq-actions input[type="submit"]:hover {
+  background: #FFF8EF;
+  transform: translateY(-3px);
+}
+
+/* 問題文を少し上へ */
+.ppq-question h3 {
+  transform: translateY(-55px);
+}
+
+.ppq-glasses {
+  position: absolute;
+  width: 130px;
+  height: auto;
+  top: 60px;
+  left: 173px;
+  transform: translateX(-50%) rotate(8deg);
+  display: none;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 第2問：メガネを表示して上から落とす */
+.ppq-glasses-on .ppq-glasses {
+  display: block;
+  animation: ppq-glasses-drop 0.8s ease-out both;
+}
+
+@keyframes ppq-glasses-drop {
+  0% {
+    transform: translate(-50%, -220px) rotate(4deg);
+  }
+
+  70% {
+    transform: translate(-50%, 10px) rotate(4deg);
+  }
+
+  85% {
+    transform: translate(-50%, -6px) rotate(4deg);
+  }
+
+  100% {
+    transform: translateX(-50%) rotate(4deg);
+  }
+}
+
+
+/* 肉球を選ぶと自動で進むため、次へボタンは隠す */
+#ppq-next {
+  display: none !important;
+}
+
+[hidden] {
+  display: none !important;
 }
 

@@ -16,10 +16,13 @@ resources :tweets do
 end
 
 resources :perfumes, only: [:new, :create, :show]
- resources :quizzes, only: [:new, :create, :show]
+resources :quizzes, only: [:new, :create, :show]
+resources :shops
+resources :infos
 
 get "activities", to: "activities#index"
 
 resources :animals, only: [:show]
 
 end
+

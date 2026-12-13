@@ -1,0 +1,8 @@
+<h1>新規投稿</h1>
+
+<%= form_with model: @shop do |f| %>
+  <%= f.label :body, "投稿内容" %>
+  <%= f.text_area :body %>
+
+  <%= f.submit "投稿する" %>
+<% end %>
