@@ -500,3 +500,137 @@ clip-path: polygon(
   display: none !important;
 }
 
+/* 第3問：猫ちゃんのシルクハット */
+.ppq-hat {
+  position: absolute;
+  width: 120px;
+  height: auto;
+ top: -20px;
+  left: calc(50% + 20px);
+  transform: translateX(-50%) rotate(8deg);
+
+  display: none;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 第3問だけシルクハットを表示 */
+.ppq-hat-on .ppq-hat {
+  display: block;
+  animation: ppq-hat-drop 0.8s ease-out both;
+}
+
+
+/* シルクハットが上から降ってくる */
+@keyframes ppq-hat-drop {
+  0% {
+    transform: translate(-50%, -180px) rotate(8deg);
+  }
+
+  70% {
+    transform: translate(-50%, 8px) rotate(8deg);
+  }
+
+  85% {
+    transform: translate(-50%, -5px) rotate(8deg);
+  }
+
+  100% {
+    transform: translateX(-50%) rotate(8deg);
+  }
+}
+
+/* 第4問：猫ちゃんの蝶ネクタイ */
+.ppq-bow {
+  position: absolute;
+  width: 100px;
+  height: auto;
+
+top: 165px;
+left: calc(50% + 5px);
+transform: translateX(-50%) rotate(6deg);
+  display: none;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 第4問以降、蝶ネクタイを表示 */
+.ppq-bow-on .ppq-bow {
+  display: block;
+  animation: ppq-bow-drop 0.8s ease-out both;
+}
+
+
+/* 蝶ネクタイが上から降ってくる */
+@keyframes ppq-bow-drop {
+  0% {
+    transform: translate(-50%, -160px) rotate(6deg);
+  }
+
+  70% {
+    transform: translate(-50%, 8px) rotate(6deg);
+  }
+
+  85% {
+    transform: translate(-50%, -5px) rotate(6deg);
+  }
+
+  100% {
+    transform: translateX(-50%) rotate(6deg);
+  }
+}
+
+
+/* 第5問：猫ちゃんの黒ベロアマント */
+
+.ppq-cape {
+  position: absolute;
+  width: 290px;
+  height: auto;
+
+  top: 131px;
+transform: translateX(-50%) rotate(3deg);
+  display: none;
+  pointer-events: none;
+  z-index: 2;
+  left: calc(50% + 4px);
+}
+
+
+/* 蝶ネクタイはマントより手前 */
+.ppq-bow {
+  z-index: 4;
+}
+
+
+/* 第5問でマントを表示 */
+.ppq-cape-on .ppq-cape {
+  display: block;
+  animation: ppq-cape-drop 1s ease-out both;
+}
+
+
+/* 第5問：マントがふわっと降ってくる */
+@keyframes ppq-cape-drop {
+  0% {
+    transform: translate(-50%, -180px) rotate(3deg);
+    opacity: 0;
+  }
+
+  65% {
+    transform: translate(-50%, 10px) rotate(3deg);
+    opacity: 1;
+  }
+
+  85% {
+    transform: translate(-50%, -5px) rotate(3deg);
+  }
+
+  100% {
+    transform: translateX(-50%) rotate(3deg);
+    opacity: 1;
+  }
+}
+
+
+

@@ -34,6 +34,16 @@ class CafesController < ApplicationController
   private
 
   def cafe_params
-    params.require(:cafe).permit(:name, :address, :description)
-  end
+  params.require(:cafe).permit(
+    :name,
+    :address,
+    :opening_hours,
+    :description,
+    :fee,
+    :access,
+    :activity,
+    exterior_images: [],
+    uploaded_cat_images: []
+  )
+end
 end

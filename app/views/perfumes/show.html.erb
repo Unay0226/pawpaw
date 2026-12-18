@@ -35,8 +35,18 @@
     </div>
 
     <!-- 写真用スペース：あとで追加 -->
-    <div class="ppr-photo-space"></div>
+<div class="ppr-photo-space">
+  <% if @perfume.result_type == "tobikomi" %>
+    <%= image_tag "pawpaw_hero_shiba.png",
+        alt: "笑顔の柴犬",
+        class: "ppr-hero-shiba" %>
 
+  <% elsif @perfume.result_type == "himotoki" %>
+    <%= image_tag "pawpaw_cat_hand_cutout.png",
+        alt: "手を伸ばす猫",
+        class: "ppr-hero-cat-hand" %>
+  <% end %>
+</div>
   
   </main>
 
@@ -62,8 +72,10 @@
   <% elsif @perfume.result_type == "tobikomi" %>
 
     <p>
-      「気になる！」と思ったら、まずは自分で体験してみたいあなた。<br>
-      新しい出会いや予想外の発見にワクワクする、好奇心旺盛タイプ！
+      「気になる！」と思ったら、
+      まずは自分で体験してみたいあなた。<br>
+      新しい出会いや予想外の発見に<br>
+      ワクワクする、好奇心旺盛タイプ！
     </p>
 
   <% end %>
@@ -76,6 +88,7 @@
   </section>
 
  
+
 <!-- ==========================
      PAW COMMENTS
 ========================== -->
@@ -89,6 +102,12 @@
   <h2 class="ppr-interview-title">
     こんなこと、ない？
   </h2>
+
+  <% animal_images = [
+  "paw_dog_black.png",
+  "paw_cat_new.png",
+  "paw_dog_shiba_new.png"
+] %>
 
   <% if @perfume.result_type == "himotoki" %>
     <% interview_lines = [
@@ -122,13 +141,32 @@
 
       <div class="ppr-interview-slide ppr-interview-slide-<%= index + 1 %>">
 
-        <div class="ppr-interview-photo">
-          写真<%= index + 1 %>
-        </div>
+        
+<div class="ppr-interview-photo ppr-interview-photo-<%= index + 1 %>">
+  <div class="ppr-animal-mask ppr-animal-mask-<%= index + 1 %>">
+    <%= image_tag animal_images[index],
+        alt: ["黒い犬", "猫", "柴犬"][index],
+        class: "ppr-animal-image ppr-animal-image-#{index + 1}" %>
+  </div>
+
+
+  <% if index == 1 %>
+    <%= image_tag animal_images[index],
+        alt: "",
+        class: "ppr-cat-popout" %>
+  <% end %>
+  <% if index == 2 %>
+  <%= image_tag animal_images[index],
+      alt: "",
+      class: "ppr-shiba-front-paws" %>
+<% end %>
+
+</div>
 
         <div class="ppr-interview-bubble">
           <p><%= line %></p>
         </div>
+      
 
       </div>
 
@@ -142,16 +180,33 @@
     <% 3.times do |index| %>
 
       <label
-        for="ppr-interview-<%= index + 1 %>"
-        class="ppr-interview-animal"
-      >
-        <span>写真<%= index + 1 %></span>
-      </label>
+  for="ppr-interview-<%= index + 1 %>"
+  class="ppr-interview-animal ppr-interview-animal-<%= index + 1 %>"
+>
+  
+<div class="ppr-animal-mask ppr-animal-mask-thumb ppr-animal-mask-thumb-<%= index + 1 %>">
+  <%= image_tag animal_images[index],
+      alt: ["黒い犬", "猫", "柴犬"][index],
+      class: "ppr-animal-image ppr-animal-image-thumb ppr-animal-image-thumb-#{index + 1}" %>
+</div>
+
+<% if index == 1 %>
+  <%= image_tag animal_images[index],
+      alt: "",
+      class: "ppr-cat-popout-small" %>
+<% end %>
+
+<% if index == 2 %>
+  <div class="ppr-shiba-paws-small">
+    <%= image_tag animal_images[index], alt: "" %>
+  </div>
+<% end %>
+
+</label>
 
     <% end %>
 
   </div>
-
 
 </section>
 

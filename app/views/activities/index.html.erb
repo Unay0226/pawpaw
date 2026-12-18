@@ -1,167 +1,362 @@
-<h1>保護活動を知ろう</h1>
+<%# このページ専用。既存のページにスタイルを適用しない。 %>
+<% content_for :title, "保護活動を知ろう | pAwpAw" %>
+<%
+  defaults = [
+    {name: "CATS WELCARE", description: "オリジナルグッズの販売を通して、保護猫たちの医療費を支えるチャリティーショップ。", url: "https://catswelcare.org/goods/", animal: "cat"},
+    {name: "Small Life Protection", description: "犬猫の保護活動資金につながる、Tシャツなどのオリジナルグッズ。", url: "https://petsrescue.thebase.in/", animal: "dog"},
+  ]
+  shop_enabled = defined?(CharityShop) && CharityShop.table_exists?
+  shops = shop_enabled ? CharityShop.order(:id) : defaults
+  curator = shop_enabled && current_user && ENV["PAWPAW_CURATOR_EMAIL"].present? && current_user.email.to_s.casecmp?(ENV["PAWPAW_CURATOR_EMAIL"])
+  steps = [
+    ["保護する。", "まずは、安心できる場所へ。", "行き場を失った犬猫を迎え、安全に過ごせる環境を整えます。", "", "yellow"],
+    ["ケアする。", "元気になる、お手伝い。", "健康状態を確認し、必要な診察や治療を受けられるようにします。", "", "cream"],
+    ["お世話する。", "毎日を、少しずつ。", "ごはんや清潔な環境を整え、人と暮らすことにも慣れていけるように支えます。", "", "yellow"],
+    ["家族を見つける。", "これからを、一緒に。", "犬猫と新しい家族の相性や飼育環境を確認し、安心できる出会いをつくります。", "", "cream"]
+  ]
+%>
 
-<p>
-  かわいいかわいい犬猫たち。
-  今、彼らを取り巻く現状や、
-  私たちにできることを知ってみよう！
-</p>
+<div class="ppact" id="ppact" data-paw-motion-off>
+  <div class="ppact-topbar">その「好き」が、彼らの幸せに。</div>
+  <header class="ppact-hero">
+    <div class="ppact-shell ppact-header">
+      <%= link_to "pAwpAw", root_path, class: "ppact-logo" %>
+      <a class="ppact-header-link" href="#ppact-shopping">お買い物で応援する ↘</a>
+    </div>
+    <div class="ppact-shell ppact-hero-body">
+      <div class="ppact-hero-copy">
+        <h1><span class="ppact-mask"><span>保護活動って、</span></span><span class="ppact-mask"><span>何してるの？</span></span></h1>
+        <p class="ppact-hero-text">新しい家族に出会うまで。<br>犬猫たちの毎日を、ちょっとのぞいてみよう。</p>
+        <a class="ppact-scroll-link" href="#ppact-story"><span aria-hidden="true">↓</span> 保護活動を知る</a>
+      </div>
+      <div class="ppact-hero-art" aria-hidden="true">
+        <div class="ppact-hero-dog">
+          <%# 写真追加時：下の行の # を消して画像ファイル名を変更 %>
+          <%#= image_tag "your_hero_dog.png", alt: "", fetchpriority: "high" %>
+        </div>
+        <div class="ppact-hero-cat">
+          <%#= image_tag "your_hero_cat.png", alt: "", fetchpriority: "high" %>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<hr>
+  <main>
+    <section id="ppact-story" class="ppact-story">
+      <div class="ppact-story-track" data-ppact-track>
+        <div class="ppact-story-pin">
+          <div class="ppact-shell ppact-story-nav" aria-label="保護活動の流れ">
+            <% steps.each_with_index do |(title, _, _, _, _), i| %>
+              <a href="#ppact-step-<%= i + 1 %>" data-ppact-step-link="<%= i %>"><span>0<%= i + 1 %></span> <%= title.delete_suffix("。") %></a>
+            <% end %>
+          </div>
+          <div class="ppact-scenes" data-ppact-scenes>
+            <% steps.each_with_index do |(title, subtitle, desc, animal, color), i| %>
+              <article class="ppact-scene ppact-scene--<%= color %>" id="ppact-step-<%= i + 1 %>" data-ppact-scene="<%= i %>">
+                <div class="ppact-shell ppact-scene-layout">
+                  <div class="ppact-scene-photo">
+                    <span class="ppact-scene-number" aria-hidden="true">0<%= i+1 %></span>
+                    <%# 冒頭の steps の各行にある空文字 "" に画像名を入れると表示 %>
+                    <% if animal.present? %>
+                      <%= image_tag animal, alt: "", loading: "eager" %>
+                    <% end %>
+                  </div>
+                  <div class="ppact-scene-copy">
+                    <p class="ppact-scene-subtitle"><%= subtitle %></p>
+                    <h3><%= title %></h3>
+                    <p><%= desc %></p>
+                  </div>
+                </div>
+              </article>
+            <% end %>
+          </div>
+          <div class="ppact-shell ppact-track-progress" aria-hidden="true"><div></div></div>
+        </div>
+      </div>
+    </section>
 
-<!-- 01 現状を知る -->
-<section>
-  <h2>01｜保護犬猫たちの現状</h2>
+    <section class="ppact-shopping" id="ppact-shopping">
+      <div class="ppact-shop-intro">
+        <div class="ppact-shell ppact-shop-intro-layout">
+          <div class="ppact-shop-art" data-ppact-reveal>
+            <%#= image_tag "your_shopping_cat.png", alt: "", loading: "lazy" %>
+          </div>
+          <div class="ppact-shop-copy" data-ppact-reveal>
+            <h2>お買い物だって、<br>応援になる。</h2>
+            <p>里親になることだけが、支援じゃない。<br>保護団体などが販売するチャリティーグッズを選ぶことで、犬猫たちの暮らしを支えることもできます。</p>
+            <a class="ppact-pill" href="#ppact-shops">チャリティーショップを見てみる →</a>
+          </div>
+        </div>
+      </div>
+      <div class="ppact-shell ppact-shops" id="ppact-shops">
+        <div class="ppact-shops-heading" data-ppact-reveal>
+          <h2>チャリティーショップ</h2>
+          <p>pAwpAwからの紹介</p>
+        </div>
+        <% if shops.empty? %>
+          <p>現在、掲載中のショップはありません。</p>
+        <% end %>
+        <div class="ppact-shop-grid">
+          <% shops.each_with_index do |shop, i| %>
+            <% name = shop.respond_to?(:name) ? shop.name : shop[:name]; desc = shop.respond_to?(:description) ? shop.description : shop[:description]; url = shop.respond_to?(:url) ? shop.url : shop[:url]; animal = shop.respond_to?(:animal) ? shop.animal : shop[:animal] %>
+            <article class="ppact-shop-card" data-ppact-reveal>
+              <a href="<%= url %>" target="_blank" rel="noopener noreferrer" class="ppact-shop-link" aria-label="<%= name %>（公式サイト・新しいタブ）">
+                <div class="ppact-shop-image ppact-shop-image--<%= i % 3 %>">
+                  <%# 写真を追加するときは以下の例を使う（ファイル名を自由に変更） %>
+                  <%#= image_tag(i.zero? ? "your_shop_01.png" : "your_shop_02.png", alt: "", loading: "lazy") %>
+                  <span class="ppact-external" aria-hidden="true">↗</span>
+                </div>
+                <div class="ppact-shop-info"><h3><%= name %></h3><p><%= desc %></p><span class="ppact-visit">ショップを見る ↗</span></div>
+              </a>
+              <% if curator && shop.respond_to?(:id) %>
+                <div class="ppact-admin-actions">
+                  <%= link_to "編集", edit_charity_shop_path(shop) %>
+                  <%= button_to "削除", charity_shop_path(shop), method: :delete, form: { data: { turbo_confirm: "この紹介だけを削除しますか？" } } %>
+                </div>
+              <% end %>
+            </article>
+          <% end %>
+        </div>
+        <p class="ppact-shop-note">※購入・お問い合わせは各公式サイトへ。支援の方法や対象商品はリンク先でご確認ください。pAwpAwと各団体は提携していません。</p>
+        <% if curator %>
+          <%= link_to "＋ ショップの紹介を追加する", new_charity_shop_path, class: "ppact-admin-add" %>
+        <% end %>
+      </div>
+    </section>
 
-  <p>
-    日本では今も、さまざまな事情で
-    新しい家族や支援を必要としている犬猫がいます。
-  </p>
+    <section class="ppact-next">
+      <div class="ppact-shell ppact-next-layout" data-ppact-reveal>
+        <h2>もっと、彼らの<br>毎日を知ろう。</h2>
+        <div><p>保護団体の活動や、犬猫たちの近況をのぞいてみよう！</p>
+        <%= link_to "保護団体のお知らせを見る →", tweets_path(category: "organization"), class: "ppact-pill" %>
+        <%= link_to "TOPに戻る", root_path, class: "ppact-back" %></div>
+      </div>
+    </section>
+  </main>
+  <footer class="ppact-footer">© 2026 pAwpAw</footer>
+</div>
 
-  <h3>数字で見る犬猫の現状</h3>
-
-  <p>2024年度、全国の自治体による犬猫の引取り・処分状況</p>
-
-  <ul>
-    <li>引取り数：39,409頭</li>
-    <li>譲渡数：25,651頭</li>
-    <li>殺処分数：6,830頭</li>
-  </ul>
-
-  <p>
-    殺処分数は2014年度の101,338頭から
-    大きく減少しました。
-    しかし課題は今も残っています。
-  </p>
-
-  <p>
-    ※これらは行政の統計であり、
-    民間の保護団体が保護している犬猫の
-    総数を表すものではありません。
-  </p>
-
-  <p>
-    出典：
-    <%= link_to "環境省 犬・猫の引取り及び処分の統計",
-      "https://www.env.go.jp/nature/dobutsu/aigo/2_data/statistics/dog-cat.html",
-      target: "_blank", rel: "noopener noreferrer" %>
-  </p>
-</section>
-
-<hr>
-
-<!-- 02 保護活動とは -->
-<section>
-  <h2>02｜保護活動って何？</h2>
-
-  <p>
-    保護活動とは、さまざまな事情で
-    行き場を失った犬猫たちを保護し、
-    安心して暮らせる環境や
-    新しい家族との出会いを支える活動です。
-  </p>
-
-  <h3>保護から譲渡までの流れ</h3>
-
-  <ol>
-    <li>保護：犬猫の安全を確保する</li>
-    <li>健康管理：必要な診察や治療を行う</li>
-    <li>お世話：食事や清潔な生活環境を整える</li>
-    <li>家族探し：新しい飼い主との出会いをつくる</li>
-    <li>譲渡：相性や飼育環境を確認して迎えてもらう</li>
-  </ol>
-
-  <p>
-    保護団体や保護犬猫カフェでは、
-    こうした活動を通して犬猫たちを支えています。
-  </p>
-</section>
-
-<hr>
-
-<!-- 03 動物を支える活動 -->
-<section>
-  <h2>03｜命を支えるさまざまな活動</h2>
-
-  <h3>献血犬・献血猫</h3>
-
-  <p>
-    人間だけでなく、犬猫にも輸血が必要になることがあります。
-    健康状態などの条件を満たした犬猫が献血に協力し、
-    治療を必要とする動物たちを支えています。
-  </p>
-
-  <p>
-    ※献血は保護活動そのものとは異なりますが、
-    動物の命を支える大切な医療活動です。
-  </p>
-
-  <h3>一時預かり</h3>
-
-  <p>
-    新しい家族が見つかるまで、
-    自宅などで保護犬猫のお世話をする活動です。
-  </p>
-
-  <h3>ボランティア</h3>
-
-  <p>
-    お散歩やお世話、施設の清掃、
-    譲渡会の運営など、
-    さまざまな形で保護活動を支えています。
-  </p>
-</section>
-
-<hr>
-
-<!-- 04 私たちにできること -->
-<section>
-  <h2>04｜私たちにできること</h2>
-
-  <p>
-    保護犬猫への支援は、
-    里親になることだけではありません。
-  </p>
-
-  <h3>あなたにできる支援を見つけよう！</h3>
-
-  <ul>
-    <li>寄付：保護活動の費用を支える</li>
-    <li>物資支援：必要なフードや日用品を届ける</li>
-    <li>ボランティア：活動に参加する</li>
-    <li>保護犬猫カフェ：訪問を通して活動を知る</li>
-    <li>譲渡：十分な準備をして新しい家族として迎える</li>
-    <li>情報を広める：保護活動の存在を周りに伝える</li>
-  </ul>
-
-  <p>
-    自分に合った関わり方から、
-    気軽に一歩踏み始めてみよう！
-  </p>
-</section>
-
-<hr>
-
-<!-- 05 実際の活動を見る -->
-<section>
-  <h2>05｜実際の保護活動を見てみよう！</h2>
-
-  <p>
-    保護団体では、日々どんな活動をしているんだろう？
-    お知らせをチェックしてみよう！
-  </p>
-
-  <p>
-    <%= link_to "保護団体のお知らせを見る",
-      tweets_path(category: "organization") %>
-  </p>
-
-  <p>
-    <%= link_to "保護犬猫カフェを探す",
-      cafes_path %>
-  </p>
-</section>
-
-<hr>
-
-
-<%= link_to "TOPに戻る", root_path %>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap');
+body:has(.ppact) { margin:0; background:#694A38; }
+.ppact,.ppact * {box-sizing:border-box;}
+.ppact {--mint:#92BFB1;--brown:#694A38;--cream:#FFF8EF;--yellow:#F4AC45;--display:"Dela Gothic One",sans-serif;--body:"Zen Maru Gothic",sans-serif;background:var(--cream);color:var(--brown);font-family:var(--body);font-weight:500;line-height:1.8;isolation:isolate;}
+.ppact :where(h1,h2,h3,p){margin:0;color:inherit;}
+.ppact :where(h1,h2,h3){font-family:var(--display);font-weight:900;font-synthesis:none;line-height:1.42;letter-spacing:-.04em;}
+.ppact :where(a){color:inherit;}
+.ppact a:focus-visible,.ppact button:focus-visible {outline:3px solid var(--brown);outline-offset:5px;}
+.ppact img {display:block;width:100%;height:auto;}
+.ppact-shell {width:min(88%,1460px);margin-inline:auto;}
+.ppact-topbar {background:var(--yellow);text-align:center;font-size:12px;letter-spacing:2px;font-weight:700;padding:11px 16px;}
+.ppact-hero {background:var(--mint);overflow:hidden;}
+.ppact-header {display:flex;align-items:center;justify-content:space-between;padding-block:24px;position:relative;z-index:3;}
+.ppact-logo {font:400 35px/1.4 var(--display);letter-spacing:-2px;text-decoration:none;}
+.ppact-header-link {font-weight:700;font-size:14px;text-decoration:none;border-bottom:1px solid currentColor;}
+.ppact-hero-body {min-height:clamp(540px,71vh,780px);display:flex;position:relative;align-items:center;padding-block:70px 100px;}
+.ppact-hero-copy {position:relative;z-index:2;width:63%;}
+.ppact h1 {font-size:clamp(46px,6vw,104px);line-height:1.33;}
+.ppact-mask {display:block;overflow:hidden;padding-bottom:.13em;margin-bottom:-.13em;}
+.ppact-mask>span {display:block;}
+.ppact-hero-text {font-size:clamp(17px,1.55vw,24px);font-weight:700;margin-top:36px;line-height:1.9;}
+.ppact-scroll-link {display:inline-flex;align-items:center;gap:14px;text-decoration:none;font-weight:700;font-size:15px;margin-top:42px;}
+.ppact-scroll-link span {display:grid;place-items:center;border:1px solid var(--brown);border-radius:50%;width:46px;height:46px;font-size:25px;transition:background .25s,color .25s;}
+.ppact-scroll-link:hover span {background:var(--brown);color:var(--cream);}
+.ppact-hero-art {position:absolute;inset:0 -7% 0 51%;pointer-events:none;}
+.ppact-hero-art img {width:100%;height:100%;object-fit:contain;object-position:bottom;}
+.ppact-hero-dog {position:absolute;width:76%;height:99%;left:12%;bottom:-5%;transform-origin:bottom center;}
+.ppact-hero-cat {position:absolute;width:42%;height:62%;left:-4%;bottom:-3%;transform-origin:bottom center;}
+.ppact-story {background:var(--cream);padding:36px 0 80px;}
+.ppact-story-head {padding:100px 0 48px;}
+.ppact-story-head h2,.ppact-shops-heading h2 {font-size:clamp(30px,3.9vw,64px);}
+.ppact-story-head p,.ppact-shops-heading p {margin-top:14px;font-size:17px;}
+.ppact-story-nav {display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:20px;border-bottom:1px solid #694a3855;gap:8px;}
+.ppact-story-nav a {display:block;padding:10px 0 14px;text-decoration:none;font-size:clamp(12px,1.3vw,19px);font-weight:700;border-bottom:3px solid transparent;transition:border-color .25s,opacity .25s;}
+.ppact-story-nav a span {font-family:var(--display);font-size:.8em;margin-right:.4em;}
+.ppact-story-nav a[aria-current="step"] {border-color:var(--brown);}
+.ppact-scene {min-height:490px;display:flex;align-items:center;overflow:hidden;scroll-margin-top:20px;}
+.ppact-scene--mint {background:var(--mint);}
+.ppact-scene--yellow {background:var(--yellow);}
+.ppact-scene--cream {background:var(--cream);}
+.ppact-scene--cream .ppact-scene-number {color:var(--brown);opacity:.2;}
+.ppact-scene-layout {display:grid;grid-template-columns:48% 52%;align-items:center;min-height:inherit;}
+.ppact-scene-photo {position:relative;align-self:stretch;min-height:240px;display:flex;align-items:center;justify-content:center;isolation:isolate;}
+.ppact-scene-photo img {position:absolute;z-index:1;width:90%;height:95%;object-fit:contain;object-position:center;filter:drop-shadow(0 12px 15px #694a3818);}
+.ppact-scene[data-ppact-scene="2"] .ppact-scene-photo img {width:96%;height:70%;}
+.ppact-scene-number {position:absolute;font-family:var(--display);font-size:clamp(150px,22vw,360px);color:var(--cream);opacity:.8;line-height:1;left:0;top:50%;transform:translateY(-50%);z-index:0;}
+.ppact-scene-copy {padding:40px 5% 40px 12%;position:relative;z-index:2;}
+.ppact-scene-copy h3 {font-size:clamp(36px,4.7vw,76px);margin:12px 0 22px;}
+.ppact-scene-copy p {font-size:clamp(15px,1.45vw,21px);max-width:26em;}
+.ppact-scene-subtitle {font-weight:700;}
+.ppact-track-progress {height:3px;background:#694a3820;margin-top:18px;display:none;}
+.ppact-track-progress>div {width:100%;height:100%;background:var(--brown);transform:scaleX(.25);transform-origin:left;transition:transform .55s cubic-bezier(.2,.7,.2,1);}
+.ppact.is-scroll .ppact-story-track {height:calc(var(--ppact-pin-h,640px) + 180vh);}
+.ppact.is-scroll .ppact-story-pin {position:sticky;top:var(--ppact-pin-top,24px);}
+.ppact.is-scroll .ppact-scenes {position:relative;overflow:hidden;height:var(--ppact-stage-h,520px);background:var(--yellow);}
+.ppact.is-scroll .ppact-scene {position:absolute;inset:0;min-height:0;height:100%;visibility:hidden;opacity:0;transform:translateX(7%);pointer-events:none;transition:transform .65s cubic-bezier(.22,.7,.2,1),opacity .45s,visibility .65s;}
+.ppact.is-scroll .ppact-scene.is-current {opacity:1;visibility:visible;transform:translateX(0);pointer-events:auto;z-index:1;}
+.ppact.is-scroll .ppact-scene.is-past {transform:translateX(-7%);}
+.ppact.is-scroll .ppact-scene-layout {height:100%;min-height:0;}
+.ppact.is-scroll .ppact-scene-photo img {transform:translateX(-24px) scale(.98);transition:transform .7s cubic-bezier(.22,.7,.2,1);}
+.ppact.is-scroll .is-current .ppact-scene-photo img {transform:translateX(0) scale(1);}
+.ppact.is-scroll .ppact-scene-copy {transform:translateY(22px);transition:transform .65s cubic-bezier(.22,.7,.2,1);}
+.ppact.is-scroll .is-current .ppact-scene-copy {transform:translateY(0);}
+.ppact.is-scroll .ppact-track-progress {display:block;}
+.ppact-shop-intro {background:var(--mint);overflow:hidden;}
+.ppact-shop-intro-layout {display:grid;grid-template-columns:44% 56%;align-items:center;min-height:500px;padding-block:70px;}
+.ppact-shop-art {align-self:stretch;position:relative;min-height:310px;}
+.ppact-shop-art img {position:absolute;height:120%;width:115%;object-fit:contain;object-position:center;left:-10%;top:-10%;transform:rotate(-8deg);}
+.ppact-shop-copy {position:relative;padding-left:8%;}
+.ppact-shop-copy h2 {font-size:clamp(37px,4.5vw,75px);margin-bottom:24px;}
+.ppact-shop-copy p {font-size:clamp(16px,1.45vw,21px);font-weight:700;max-width:29em;}
+.ppact-pill {display:inline-block;background:var(--yellow);color:var(--brown);text-decoration:none;border-radius:100px;font-weight:900;padding:15px 30px;margin-top:28px;transition:transform .24s,background .24s,color .24s;}
+.ppact-shopping .ppact-pill {background:var(--yellow);color:var(--brown);}
+.ppact-shopping .ppact-pill:hover {background:var(--brown);color:var(--cream);}
+.ppact-pill:hover {transform:translateY(-3px);background:var(--cream);color:var(--brown);}
+.ppact-shops {padding:100px 0 90px;scroll-margin-top:20px;}
+.ppact-shops-heading {display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:40px;}
+.ppact-shops-heading p {font-weight:700;white-space:nowrap;}
+.ppact-shop-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
+.ppact-shop-card {border:1px solid #694a3860;display:flex;flex-direction:column;min-width:0;}
+.ppact-shop-link {display:flex;flex:1;flex-direction:column;text-decoration:none;}
+.ppact-shop-image {height:clamp(190px,23vw,330px);position:relative;overflow:hidden;display:flex;align-items:end;justify-content:center;}
+.ppact-shop-image--0 {background:var(--mint);}
+.ppact-shop-image--1 {background:var(--yellow);}
+.ppact-shop-image--2 {background:#E9D5BE;}
+.ppact-shop-image img {width:72%;height:95%;object-fit:contain;object-position:bottom;transition:transform .65s cubic-bezier(.2,.65,.2,1);}
+.ppact-shop-link:hover img {transform:scale(1.08) rotate(-2deg);}
+.ppact-external {position:absolute;top:14px;right:14px;display:grid;place-items:center;border:1px solid var(--brown);border-radius:50%;width:41px;height:41px;font-size:22px;transition:background .25s,color .25s;}
+.ppact-shop-link:hover .ppact-external {background:var(--brown);color:var(--cream);}
+.ppact-shop-info {padding:23px 22px 26px;display:flex;flex-direction:column;gap:14px;flex:1;}
+.ppact-shop-info h3 {font-size:clamp(18px,2vw,29px);letter-spacing:-.06em;overflow-wrap:anywhere;}
+.ppact-shop-info p {font-size:15px;line-height:1.8;}
+.ppact-visit {margin-top:auto;font-weight:900;font-size:14px;text-decoration:underline;text-underline-offset:4px;}
+.ppact-shop-note {margin-top:24px;font-size:12px;line-height:1.8;}
+.ppact-admin-actions {padding:0 22px 18px;display:flex;align-items:center;gap:20px;font-size:14px;}
+.ppact-admin-actions button {background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;}
+.ppact-admin-add {display:block;text-align:right;margin-top:24px;font-weight:700;}
+.ppact-next {background:var(--brown);color:var(--cream);}
+.ppact-next-layout {display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding-block:95px 100px;}
+.ppact-next h2 {font-size:clamp(32px,4.2vw,64px);}
+.ppact-next p {font-size:clamp(16px,1.4vw,21px);font-weight:700;}
+.ppact-back {display:block;margin-top:12px;font-size:14px;font-weight:700;}
+.ppact-footer {background:var(--brown);color:var(--cream);font-size:13px;text-align:center;padding:15px;letter-spacing:2px;}
+.ppact.is-motion [data-ppact-reveal] {opacity:0;transform:translateY(26px);transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .65s ease;}
+.ppact.is-motion [data-ppact-reveal].is-visible {opacity:1;transform:translateY(0);}
+.ppact.is-motion .ppact-mask>span {animation:ppact-rise .9s cubic-bezier(.22,.8,.2,1) both;}
+.ppact.is-motion .ppact-mask:nth-child(2)>span {animation-delay:.15s;}
+.ppact.is-motion .ppact-hero-text,.ppact.is-motion .ppact-scroll-link {animation:ppact-fade .8s .35s both;}
+.ppact.is-motion .ppact-hero-dog {animation:ppact-animal .95s .1s cubic-bezier(.16,.8,.18,1) both;}
+.ppact.is-motion .ppact-hero-cat {animation:ppact-animal 1s .3s cubic-bezier(.16,.8,.18,1) both;}
+@keyframes ppact-rise {from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes ppact-fade {from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ppact-animal {from{opacity:0;transform:translateY(70px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:800px){
+ .ppact-shell{width:88%}.ppact-logo{font-size:27px}.ppact-header{padding-block:18px}.ppact-header-link{font-size:12px}
+ .ppact-hero-body{min-height:680px;padding:35px 0 340px;align-items:flex-start}.ppact-hero-copy{width:100%}.ppact h1{font-size:clamp(39px,8.6vw,64px)}.ppact-hero-text{margin-top:22px;font-size:16px}.ppact-scroll-link{margin-top:22px}.ppact-hero-art{inset:auto -10% 0 10%;height:365px}
+ .ppact-story-head{padding:65px 0 28px}.ppact-story-head p,.ppact-shops-heading p{font-size:14px}.ppact-story-nav{gap:5px}.ppact-story-nav a{font-size:12px}.ppact-story-nav a span{display:block}
+ .ppact-story{padding:24px 0 40px}.ppact-scene{min-height:0}.ppact-scene-layout{grid-template-columns:1fr;padding-block:28px 42px}.ppact-scene-photo{height:270px;min-height:0}.ppact-scene-photo img{width:85%;height:100%}.ppact-scene-number{font-size:180px;left:9%}.ppact-scene-copy{padding:18px 0 0}.ppact-scene-copy h3{margin:8px 0 14px;font-size:clamp(29px,7.5vw,52px)}.ppact-scene-copy p{font-size:16px}
+ .ppact-shop-intro-layout{grid-template-columns:1fr;padding-block:22px 60px}.ppact-shop-art{min-height:250px}.ppact-shop-art img{height:115%;width:100%;left:0;top:-8%}.ppact-shop-copy{padding:12px 0 0}.ppact-shop-copy h2{font-size:clamp(34px,8vw,54px)}
+ .ppact-shops{padding-block:65px}.ppact-shops-heading{display:block;margin-bottom:26px}.ppact-shop-grid{grid-template-columns:1fr;gap:20px}.ppact-shop-image{height:240px}.ppact-shop-info h3{font-size:24px}
+ .ppact-next-layout{grid-template-columns:1fr;gap:25px;padding-block:65px}.ppact-pill{padding:13px 22px;font-size:14px}
+}
+@media(max-width:390px){.ppact-hero-body{min-height:630px;padding-bottom:310px}.ppact-hero-art{height:315px}.ppact-header-link{max-width:110px;text-align:right}.ppact-story-nav a{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.ppact *, .ppact *::before,.ppact *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}.ppact.is-motion [data-ppact-reveal]{opacity:1;transform:none;}}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('ppact');
+  if (!root || root.dataset.motionMounted === 'true') return;
+  root.dataset.motionMounted = 'true';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const wide = matchMedia('(min-width: 801px)');
+  if (reduce.matches) return;
+  const track = root.querySelector('[data-ppact-track]');
+  const pin = root.querySelector('.ppact-story-pin');
+  const scenes = [...root.querySelectorAll('[data-ppact-scene]')];
+  const links = [...root.querySelectorAll('[data-ppact-step-link]')];
+  const progress = root.querySelector('.ppact-track-progress > div');
+  const nav = root.querySelector('.ppact-story-nav');
+  const controller = new AbortController();
+  const signal = controller.signal;
+  let observer, pending = false, active = -1;
+  function select(index) {
+    if (index === active) return;
+    active = index;
+    scenes.forEach((scene, i) => {
+      scene.classList.toggle('is-current', i === index);
+      scene.classList.toggle('is-past', i < index);
+      if (root.classList.contains('is-scroll')) scene.setAttribute('aria-hidden', String(i !== index));
+      else scene.removeAttribute('aria-hidden');
+    });
+    links.forEach((link, i) => {
+      if (i === index) link.setAttribute('aria-current','step');
+      else link.removeAttribute('aria-current');
+    });
+    if (progress) progress.style.transform = 'scaleX(' + ((index+1)/scenes.length) + ')';
+  }
+  function update() {
+    pending = false;
+    if (!root.isConnected) { cleanup(); return; }
+    if (!root.classList.contains('is-scroll')) return;
+    const top = parseFloat(getComputedStyle(pin).top) || 0;
+    const distance = track.offsetHeight - pin.offsetHeight;
+    const ratio = Math.max(0, Math.min(1, (top - track.getBoundingClientRect().top) / Math.max(1,distance)));
+    select(Math.min(scenes.length-1, Math.floor(ratio * scenes.length)));
+  }
+  function schedule() {if (!pending) {pending=true;requestAnimationFrame(update);}}
+  function configure() {
+    const enabled = wide.matches && !reduce.matches && innerHeight >= 530;
+    root.classList.toggle('is-scroll', enabled);
+    if (enabled) {
+      const stageHeight = Math.max(350, Math.min(650, innerHeight - 145));
+      const height = stageHeight + nav.offsetHeight + 41;
+      root.style.setProperty('--ppact-stage-h', stageHeight + 'px');
+      root.style.setProperty('--ppact-pin-h', height + 'px');
+      root.style.setProperty('--ppact-pin-top', Math.max(8, (innerHeight-height)/2) + 'px');
+    } else {
+      scenes.forEach(scene => scene.removeAttribute('aria-hidden'));
+      links.forEach(link => link.removeAttribute('aria-current'));
+    }
+    active=-1; schedule();
+  }
+  function cleanup() {
+    controller.abort();
+    if (observer) observer.disconnect();
+    root.classList.remove('is-motion','is-scroll');
+    root.removeAttribute('data-motion-mounted');
+    root.querySelectorAll('[data-ppact-reveal]').forEach(el=>el.classList.remove('is-visible'));
+    scenes.forEach(scene=>{scene.removeAttribute('aria-hidden');scene.classList.remove('is-current','is-past');});
+    links.forEach(link=>link.removeAttribute('aria-current'));
+  }
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {entry.target.classList.add('is-visible'); observer.unobserve(entry.target);}
+      });
+    }, { threshold:.12 });
+    root.querySelectorAll('[data-ppact-reveal]').forEach((el,i) => {
+      if (el.closest('.ppact-shop-grid')) el.style.transitionDelay = ((i%3)*90)+'ms';
+      observer.observe(el);
+    });
+    root.classList.add('is-motion');
+  }
+  links.forEach((link,i)=>link.addEventListener('click',event=>{
+    if (!root.classList.contains('is-scroll')) return;
+    event.preventDefault();
+    const top = parseFloat(getComputedStyle(pin).top)||0;
+    const distance = track.offsetHeight-pin.offsetHeight;
+    const offset = i === 0 ? 0 : distance * ((i+.15)/scenes.length);
+    window.scrollTo({top:window.scrollY+track.getBoundingClientRect().top-top+offset,behavior:'smooth'});
+  },{signal}));
+  root.querySelectorAll('a[href^="#"]:not([data-ppact-step-link])').forEach(link=>link.addEventListener('click',event=>{
+    const target = document.getElementById(link.hash.slice(1));
+    if(target){event.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+  },{signal}));
+  window.addEventListener('scroll',schedule,{passive:true,signal});
+  window.addEventListener('resize',configure,{passive:true,signal});
+  reduce.addEventListener('change',()=>{if(reduce.matches) cleanup();},{signal});
+  document.addEventListener('turbo:before-cache',cleanup,{once:true,signal});
+  document.addEventListener('turbo:before-render',cleanup,{once:true,signal});
+  configure();
+})();
+</script>

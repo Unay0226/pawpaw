@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap');
+
+body:has(.ppqr-page) {
+  margin: 0;
+  background: #694A38;
+}
+
+.ppqr-page,
+.ppqr-page * {
+  box-sizing: border-box;
+}
+
+.ppqr-page {
+  color: #694A38;
+  background: #FFF8EF;
+  font-family: "Zen Maru Gothic", sans-serif;
+  line-height: 1.7;
+}
+
+/* 黄色い帯 */
+
+.ppqr-topbar {
+  background: #F4AC45;
+  padding: 11px 20px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* 結果発表 */
+
+.ppqr-hero {
+  position: relative;
+  background: #92BFB1;
+  overflow: hidden;
+}
+
+.ppqr-logo {
+  position: absolute;
+  top: 25px;
+  left: 6%;
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 35px;
+  letter-spacing: -2px;
+  color: #694A38;
+  text-decoration: none;
+  z-index: 2;
+}
+
+.ppqr-hero-inner {
+  position: relative;
+  min-height: 650px;
+  padding: 115px 6% 80px;
+  display: flex;
+  align-items: center;
+}
+
+.ppqr-hero-content {
+  position: relative;
+  width: 56%;
+  z-index: 1;
+}
+
+.ppqr-hero-content h1 {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+
+.ppqr-score {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(60px, 7vw, 100px);
+  line-height: 1.2;
+  margin: 0 0 25px;
+}
+
+.ppqr-score span {
+  font-size: 0.48em;
+}
+
+.ppqr-rank {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(23px, 2.4vw, 36px);
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+
+.ppqr-message {
+  max-width: 530px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+.ppqr-hero-cat {
+  position: absolute;
+  right: 5%;
+  bottom: -35px;
+  width: 46%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* 答え合わせ */
+
+.ppqr-review {
+  background: #FFF8EF;
+  padding: 95px 6% 90px;
+  text-align: center;
+}
+
+.ppqr-review h2 {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(27px, 3.7vw, 52px);
+  font-weight: 400;
+  margin: 0 0 40px;
+}
+
+.ppqr-carousel {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.ppqr-carousel.ppqr-is-ready {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 24px;
+}
+
+.ppqr-viewport {
+  min-width: 0;
+}
+
+.ppqr-is-ready .ppqr-viewport {
+  overflow: hidden;
+}
+
+.ppqr-is-ready .ppqr-track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.ppqr-is-ready .ppqr-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.ppqr-slide {
+  padding: 24px 28px;
+  overflow-wrap: anywhere;
+}
+
+.ppqr-number {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+
+.ppqr-question {
+  font-size: clamp(20px, 2.3vw, 30px);
+  font-weight: 900;
+  line-height: 1.65;
+  margin: 0 auto 24px;
+}
+
+.ppqr-answers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 35px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.ppqr-status {
+  font-size: 22px;
+  font-weight: 900;
+  margin: 16px 0;
+}
+
+.ppqr-correct {
+  color: #386E60;
+}
+
+.ppqr-discovery {
+  color: #935A0E;
+}
+
+.ppqr-explanation {
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.95;
+}
+
+/* 左右の矢印 */
+
+.ppqr-arrow {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid #694A38;
+  border-radius: 50%;
+  color: #694A38;
+  font-size: 26px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.ppqr-arrow:not(:disabled):hover {
+  background: #F4AC45;
+}
+
+.ppqr-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.ppqr-page [hidden] {
+  display: none !important;
+}
+
+.ppqr-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* 次のステップ */
+
+.ppqr-recommend {
+  background: #694A38;
+  color: #FFF8EF;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  padding: 85px 6% 90px;
+}
+
+.ppqr-recommend h2 {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(28px, 3.5vw, 49px);
+  font-weight: 400;
+  margin: 0;
+}
+
+.ppqr-recommend-content p {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.9;
+  margin: 0 0 25px;
+}
+
+.ppqr-primary-button {
+  display: inline-block;
+  background: #F4AC45;
+  color: #694A38;
+  padding: 15px 28px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.ppqr-retry-link {
+  display: block;
+  width: fit-content;
+  color: #FFF8EF;
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* フッター */
+
+.ppqr-footer {
+  background: #694A38;
+  color: #FFF8EF;
+  padding: 14px 35px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* スマホ対応 */
+
+@media (max-width: 760px) {
+  .ppqr-logo {
+    font-size: 29px;
+  }
+
+  .ppqr-hero-inner {
+    min-height: 0;
+    display: block;
+    padding: 100px 7% 0;
+  }
+
+  .ppqr-hero-content {
+    width: 100%;
+  }
+
+  .ppqr-hero-cat {
+    position: relative;
+    right: auto;
+    display: block;
+    width: 72%;
+    height: auto;
+    max-width: 300px;
+    margin: 25px auto 0;
+  }
+
+  .ppqr-review {
+    padding: 65px 5% 60px;
+  }
+
+  .ppqr-carousel.ppqr-is-ready {
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    gap: 7px;
+  }
+
+  .ppqr-slide {
+    padding: 18px 5px;
+  }
+
+  .ppqr-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+
+  .ppqr-answers {
+    gap: 4px 12px;
+    font-size: 15px;
+  }
+
+  .ppqr-recommend {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 65px 7% 75px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ppqr-is-ready .ppqr-track {
+    transition: none;
+  }
+}

@@ -36,8 +36,8 @@ body:has(.pawpaw-home) {
 
 /* 黄色い帯 */
 .pp-ticker {
-  background: var(--pp-orange);
-  color: var(--pp-brown);
+  background: var(--pp-brown);
+  color: var(--pp-cream);
   padding: 11px 20px;
   text-align: center;
   font-size: 12px;
@@ -47,7 +47,7 @@ body:has(.pawpaw-home) {
 
 /* HEADER */
 .pp-header {
-  background: var(--pp-red);
+  background: var(--pp-orange);
   display: flex;
   align-items: center;
   padding: 25px 6%;
@@ -57,13 +57,12 @@ body:has(.pawpaw-home) {
   font-size: 35px;
   letter-spacing: -2px;
   text-decoration: none;
-  color: var(--pp-cream);
-}
+color: var(--pp-brown);}
 
 /* 赤いTOPエリア */
 .pp-hero {
   min-height: 78vh;
-  background: var(--pp-red);
+  background: var(--pp-orange);
   display: flex;
   align-items: center;
   padding: 40px 7% 100px;
@@ -77,7 +76,7 @@ body:has(.pawpaw-home) {
 }
 
 .pp-hero h1 {
-  color: var(--pp-cream);
+color: var(--pp-brown);
   font-size: clamp(36px, 5vw, 78px);
   line-height: 1.5;
   letter-spacing: -2px;
@@ -85,11 +84,11 @@ body:has(.pawpaw-home) {
 }
 
 .pp-hero h1 span {
-  color: var(--pp-orange);
+color: var(--pp-brown);
 }
 
 .pp-description {
-  color: var(--pp-cream);
+color: var(--pp-brown);
   font-size: 16px;
   line-height: 2;
   max-width: 400px;
@@ -102,12 +101,12 @@ body:has(.pawpaw-home) {
   left: 50%;
   transform: translateX(-50%);
 
-  color: var(--pp-cream);
+color: var(--pp-brown);
   text-decoration: none;
   font-size: 13px;
   font-weight: bold;
   letter-spacing: 3px;
-  border-bottom: 2px solid var(--pp-orange);
+border-bottom: 2px solid var(--pp-brown);
   padding-bottom: 10px;
 }
 
@@ -152,7 +151,7 @@ body:has(.pawpaw-home) {
   display: inline-block;
   margin-top: 20px;
   padding: 20px 45px;
-  background: var(--pp-red);
+background: var(--pp-brown);
   color: white;
   border: 3px solid var(--pp-brown);
   border-radius: 100px;

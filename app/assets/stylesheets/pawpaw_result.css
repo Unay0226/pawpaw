@@ -139,7 +139,14 @@ body:has(.ppr-page) {
 }
 
 /* 写真は後からここに追加 */
-
+/* とびこみタイプ：メインの柴犬 */
+.ppr-hero-shiba {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+transform: translate(263px, -50px) scale(1.25);}
 
 /* ==========================
    タイプ別カラー
@@ -187,9 +194,72 @@ body:has(.ppr-page) {
 
 /* とびこみタイプは黄色 */
 
-.ppr-tobikomi .ppr-about {
-  background: var(--pp-orange);
+
+
+/* とびこみタイプ：黄色エリア内の説明 */
+
+.ppr-tobikomi,
+.ppr-himotoki {
+  position: relative;
 }
+
+
+.ppr-tobikomi .ppr-about,
+.ppr-himotoki .ppr-about {
+    position: absolute;
+  top: 165px;
+left: 34%;
+  z-index: 4;
+
+  width: 40%;
+  height: auto;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 25px;
+
+  background: transparent;
+}
+
+/* 「あなたってこんな人！」横書き2行 */
+.ppr-tobikomi .ppr-about-title,
+.ppr-himotoki .ppr-about-title {
+    writing-mode: horizontal-tb;
+font-size: 52px;
+  line-height: 1.45;
+  margin: 0;
+    margin-bottom: 26px;
+}
+
+/* 説明文のスペース */
+.ppr-tobikomi .ppr-about-description,
+.ppr-himotoki .ppr-about-description {
+  width: 480px;
+  margin-left: 28px;
+  max-width: 100%;
+  flex: none;
+}
+
+/* 説明文だけ縦書き */
+.ppr-tobikomi .ppr-about-description p,
+.ppr-himotoki .ppr-about-description p {
+    writing-mode: vertical-rl;
+height: 430px;
+font-size: 26px;
+  line-height: 1.9;
+  font-weight: 700;
+}
+
+/* ひもときタイプだけ文字を小さくして4列に */
+
+.ppr-himotoki .ppr-about-description p {
+  font-size: 24px;
+  transform: translateX(12px);
+}
+
+
 
 /* 見出し */
 
@@ -233,7 +303,7 @@ body:has(.ppr-page) {
   background: var(--pp-cream);
   color: var(--pp-brown);
 
-  padding: 100px 7% 45px;
+padding: 100px 7% 100px;
   text-align: center;
 }
 
@@ -580,4 +650,313 @@ border-bottom: 1px solid var(--pp-brown);
     padding: 17px 25px;
     font-size: 16px;
   }
+}
+
+/* ==========================
+   PAW COMMENTS 動物写真
+========================== */
+
+/* 大きい丸写真 */
+.ppr-interview-photo {
+  width: 180px;
+  height: 180px;
+  flex-shrink: 0;
+
+  background: transparent;
+  border: 1px solid var(--pp-brown); /* 吹き出しと同じ色・太さ */
+  border-radius: 50%;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 大きい写真の共通設定 */
+.ppr-interview-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* 下の小さい丸写真 */
+.ppr-interview-animal {
+  width: 95px;
+  height: 95px;
+
+  background: transparent;
+  border: 1px solid var(--pp-brown); /* 吹き出しと同じ色・太さ */
+  border-radius: 50%;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+/* 小さい写真の共通設定 */
+.ppr-interview-animal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* 黒い犬：そのまま */
+.ppr-interview-slide-1 .ppr-interview-photo img,
+.ppr-interview-animals .ppr-interview-animal:nth-child(1) img {
+  transform: scale(1);
+}
+
+/* 大きい黒ワンちゃんだけ前足を丸枠から出す */
+.ppr-interview-slide-1 .ppr-interview-photo {
+  position: relative;
+  overflow: visible;
+}
+
+
+/* 下の小さい黒ワンちゃんも前足をはみ出させる */
+.ppr-interview-animals .ppr-interview-animal:nth-child(1) {
+  position: relative;
+  overflow: visible;
+  z-index: 2;
+}
+
+.ppr-interview-animals .ppr-interview-animal:nth-child(1) img {
+  transform: translateY(8px) scale(0.9);
+}
+
+
+.ppr-interview-slide-1 .ppr-interview-photo img {
+  transform: translateY(15px) scale(1.12);
+}
+/* 猫ちゃん：位置・角度・大きさ */
+.ppr-interview-slide-2 .ppr-interview-photo img,
+.ppr-interview-animals .ppr-interview-animal:nth-child(2) img {
+  transform: translate(-15%, -10px) rotate(30deg) scale(1.8);
+}
+
+/* 猫ちゃんを丸枠からはみ出させる */
+.ppr-interview-slide-2 .ppr-interview-photo,
+.ppr-interview-animals .ppr-interview-animal:nth-child(2) {
+  position: relative;
+  overflow: visible;
+  height: auto;
+}
+
+/* 柴犬：左に寄せて、切れ目を丸の外に隠す */
+.ppr-interview-slide-3 .ppr-interview-photo img,
+.ppr-interview-animals .ppr-interview-animal:nth-child(3) img {
+  transform: translateX(-7%) scale(1.18);
+  transform-origin: center center;
+}
+
+/* ホバーで少し大きく */
+.ppr-interview-animal:hover {
+  transform: scale(1.12);
+}
+
+/* 選択中の動物を少し大きく */
+#ppr-interview-1:checked ~ .ppr-interview-animals
+.ppr-interview-animal:nth-child(1),
+
+#ppr-interview-2:checked ~ .ppr-interview-animals
+.ppr-interview-animal:nth-child(2),
+
+#ppr-interview-3:checked ~ .ppr-interview-animals
+.ppr-interview-animal:nth-child(3) {
+  transform: scale(1.2);
+}
+
+/* 柴犬だけ丸枠の外への表示を許可 */
+.ppr-interview-slide-3 .ppr-interview-photo,
+.ppr-interview-animal:nth-child(3) {
+  position: relative;
+  overflow: visible;
+}
+
+/* 柴犬の耳だけはみ出せるエリア */
+.ppr-interview-slide-3 .ppr-animal-mask,
+.ppr-interview-animal:nth-child(3) .ppr-animal-mask {
+  position: absolute;
+  inset: -24% 0 0;
+  width: auto;
+  height: auto;
+
+  mask-image:
+    radial-gradient(
+      ellipse 50% 40.32% at 50% 59.68%,
+      black 99%,
+      transparent 100%
+    ),
+    linear-gradient(black, black);
+
+  mask-size: 100% 100%, 80% 38%;
+  mask-position: center, center top;
+  mask-repeat: no-repeat;
+}
+
+/* 柴犬の写真の大きさ・位置 */
+.ppr-interview-slide-3 .ppr-interview-photo img,
+.ppr-interview-animal:nth-child(3) img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80.65%;
+
+    object-fit: contain;
+  transform: translate(3%, -8%) scale(1.04);
+}
+
+  /* 柴犬の位置を強制的に右へ調整 */
+.ppr-interview-slide-3 .ppr-interview-photo img,
+.ppr-interview-animal:nth-child(3) img {
+transform: translate(-20%, 15%) scale(1.6) !important;}
+
+/* 猫ちゃんの選択枠を真円に固定 */
+.ppr-interview-animals .ppr-interview-animal:nth-child(2) {
+  width: 95px;
+  height: 95px;
+  min-width: 95px;
+  min-height: 95px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+/* 猫ちゃんの丸枠内の画像を切り抜く */
+.ppr-interview-slide-2 .ppr-animal-mask,
+.ppr-interview-animals .ppr-interview-animal:nth-child(2) .ppr-animal-mask {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+
+/* 大きい猫ちゃん：顔と前足だけ枠から飛び出す */
+.ppr-interview-slide-2 .ppr-interview-photo .ppr-cat-popout {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+
+  clip-path: inset(0 0 0 45%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 大きい猫ちゃんの丸枠を真円に固定 */
+.ppr-interview-slide-2 .ppr-interview-photo {
+  width: 180px;
+  height: 180px;
+  min-width: 180px;
+  max-width: 180px;
+  min-height: 180px;
+  max-height: 180px;
+  flex: 0 0 180px;
+  border-radius: 50%;
+}
+
+
+/* 猫ちゃんの2枚の画像の位置を統一 */
+.ppr-interview-slide-2 .ppr-animal-mask {
+  position: relative;
+}
+
+.ppr-interview-slide-2 .ppr-animal-mask > img,
+.ppr-interview-slide-2 .ppr-interview-photo > .ppr-cat-popout {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: center center;
+}
+
+
+/* 小さい猫ちゃん：2枚の画像をぴったり重ねる */
+.ppr-interview-animals .ppr-interview-animal:nth-child(2) .ppr-animal-mask {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ppr-interview-animals .ppr-interview-animal:nth-child(2) .ppr-animal-mask > img,
+.ppr-interview-animals .ppr-interview-animal:nth-child(2) > .ppr-cat-popout-small {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: center center;
+}
+
+/* 飛び出し用画像：後ろ半身側は表示しない */
+.ppr-interview-animals .ppr-interview-animal:nth-child(2) > .ppr-cat-popout-small {
+  clip-path: inset(0 0 0 45%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+
+/* 大きい柴犬：2枚目を元画像と同じ位置に重ねる */
+.ppr-interview-slide-3 .ppr-interview-photo > .ppr-shiba-front-paws {
+  position: absolute;
+  top: 0;
+  bottom: auto;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  transform: translate(-20%, 15%) scale(1.6) !important;
+  transform-origin: center center;
+
+clip-path: inset(60% 0 0 40%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 小さい柴犬：前足だけ飛び出す */
+.ppr-interview-animal:nth-child(3) > .ppr-shiba-paws-small {
+  position: absolute;
+  inset: -24% 0 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ppr-interview-animal:nth-child(3) > .ppr-shiba-paws-small img {
+  clip-path: inset(60% 0 0 40%);
+}
+.ppr-photo-space {
+  position: absolute;
+  width: 52%;
+  height: 76%;
+  left: 35%;
+  bottom: 0;
+  background: transparent;
+}
+
+/* ひもときタイプ：猫＋手 */
+.ppr-hero-cat-hand {
+transform: translateX(310px) rotate(-3deg);
+transform-origin: center center;
+  position: absolute;
+  right: 60px;
+bottom: -200px;
+width: 750px;
+  height: auto;
+  object-fit: contain;
+  z-index: 2;
 }

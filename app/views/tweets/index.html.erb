@@ -1,63 +1,95 @@
-<% if @category == "cafe" %>
-  <h1>保護カフェのお知らせ</h1>
-<% elsif @category == "organization" %>
-  <h1>保護団体のお知らせ</h1>
-<% else %>
-  <h1>お知らせ一覧</h1>
-<% end %>
+<%= stylesheet_link_tag "pawpaw_news", "data-turbo-track": "reload" %>
 
-<p>
-  <%= link_to "保護カフェ", tweets_path(category: "cafe") %> |
-  <%= link_to "保護団体", tweets_path(category: "organization") %> |
-  <%= link_to "すべてのお知らせ", tweets_path %>
-</p>
+<div class="ppn-page">
 
-<%= link_to "新しいお知らせを投稿する", new_tweet_path %>
-
-<hr>
-
-<% if @tweets.any? %>
-  
-<% @tweets.each do |tweet| %>
-  <div>
-    <p><%= tweet.body %></p>
-
-    <small>
-      投稿日時：<%= tweet.created_at.strftime("%Y/%m/%d %H:%M") %>
-    </small>
-
-
-<% if tweet.category == "cafe" && tweet.cafe.present? %>
-      <p>
-        カフェ名: <%= tweet.cafe.name %>
-      </p>
-      <p>
-        <%= link_to "このカフェの詳細を見る", cafe_path(tweet.cafe) %>
-      </p>
-    <% end %>
-
-    <%# ↓ カフェの条件（end）の外に出すことで、どの投稿でも編集・削除ができるようになります %>
-    
-      <p>
-        <%= link_to "編集", edit_tweet_path(tweet) %>
-        <%= button_to "削除", tweet_path(tweet), method: :delete %>
-      </p>
-    
-
-    <% if current_user.likes.exists?(tweet_id: tweet.id) %>
-      <%= button_to "♥ いいねを取り消す", tweet_like_path(tweet), method: :delete %>
-    <% else %>
-      <%= button_to "♡ いいね", tweet_like_path(tweet), method: :post %>
-    <% end %>
-
+  <div class="ppn-ticker">
+    その「好き」が、彼らの幸せに。
   </div>
-  <hr>
-<% end %>
 
-<% else %>
-  <p>まだお知らせはありません。</p>
-<% end %>
+  <main class="ppn-main">
 
-<footer>
-  <small>© 2026 pAwpAw</small>
-</footer>
+    <%= link_to "pAwpAw", root_path, class: "ppn-logo" %>
+
+    <h1 class="ppn-title">
+      <% if @category == "cafe" %>
+        保護カフェのお知らせ
+      <% elsif @category == "organization" %>
+        保護団体からのお知らせ
+      <% else %>
+        お知らせ一覧
+      <% end %>
+    </h1>
+
+    <nav class="ppn-nav">
+      <%= link_to "保護カフェ", tweets_path(category: "cafe") %>
+      <%= link_to "保護団体", tweets_path(category: "organization") %>
+      <%= link_to "すべてのお知らせ", tweets_path %>
+    </nav>
+
+    <div class="ppn-news-list">
+
+      <% if @tweets.any? %>
+        <% @tweets.each do |tweet| %>
+
+          <article class="ppn-news-card">
+
+            <div class="ppn-news-body">
+              <%= simple_format(tweet.body) %>
+            </div>
+
+            <p class="ppn-news-date">
+              投稿日：<%= tweet.created_at.strftime("%Y年%m月%d日") %>
+            </p>
+
+            <% if tweet.category == "cafe" && tweet.cafe.present? %>
+              <p class="ppn-cafe-link">
+                <%= link_to tweet.cafe.name, cafe_path(tweet.cafe) %>
+              </p>
+            <% end %>
+
+            <div class="ppn-card-actions">
+
+              <% if current_user.likes.exists?(tweet_id: tweet.id) %>
+                <%= button_to "♥ いいね済み（#{tweet.likes.count}）",
+                    tweet_like_path(tweet),
+                    method: :delete,
+                    class: "ppn-like ppn-liked" %>
+              <% else %>
+                <%= button_to "♡ いいね（#{tweet.likes.count}）",
+                    tweet_like_path(tweet),
+                    method: :post,
+                    class: "ppn-like" %>
+              <% end %>
+
+              <div class="ppn-edit-actions">
+                <%= link_to "編集", edit_tweet_path(tweet) %>
+                <%= button_to "削除", tweet_path(tweet), method: :delete %>
+              </div>
+
+            </div>
+
+          </article>
+
+        <% end %>
+      <% else %>
+
+        <p class="ppn-empty">
+          まだお知らせはありません。
+        </p>
+
+      <% end %>
+
+    </div>
+
+    <div class="ppn-create">
+      <%= link_to "＋ 新しいお知らせを投稿する",
+          new_tweet_path(category: @category) %>
+    </div>
+
+  </main>
+
+  <footer class="ppn-footer">
+    © 2026 pAwpAw
+  </footer>
+
+</div>

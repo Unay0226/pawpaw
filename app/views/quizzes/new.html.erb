@@ -49,8 +49,12 @@
 <div class="ppq-cat-image">
   <%= image_tag "pawpaw_quiz_cat.png", alt: "クイズの案内役の猫ちゃん", class: "ppq-cat-photo" %>
 <%= image_tag "pawpaw_quiz_glasses.png", class: "ppq-glasses" %>
+<%= image_tag "pawpaw_quiz_hat.png", class: "ppq-hat" %>
+<%= image_tag "pawpaw_quiz_bow.png", class: "ppq-bow" %>
+<%= image_tag "pawpaw_quiz_cape.png", class: "ppq-cape" %>
 
-  </div>
+
+ </div>
 
 
 </div> <!-- ppq-cat-area を閉じる -->
@@ -63,13 +67,6 @@
 <section class="ppq-question" data-step="1">
    
 <h2>第1問</h2>
-
-<div class="ppq-marquee">
-  <div class="ppq-marquee-track">
-    <span>PAW MASTER QUIZ ✧ 第1問 ✧ 猫の手は○、犬の手は×だよ ✧</span>
-    <span aria-hidden="true">PAW MASTER QUIZ ✧ 第1問 ✧ 猫の手は○、犬の手は×だよ ✧</span>
-  </div>
-</div>
 
 <h3>
   犬がしっぽを振っているときは、<br>
@@ -94,14 +91,6 @@
   <section class="ppq-question" data-step="2">
     <h2>第2問</h2>
 
-
-<div class="ppq-marquee">
-  <div class="ppq-marquee-track">
-    <span>PAW MASTER QUIZ ✧ 第2問 ✧ 猫の手は○、犬の手は×だよ ✧</span>
-    <span aria-hidden="true">PAW MASTER QUIZ ✧ 第2問 ✧ 猫の手は○、犬の手は×だよ ✧</span>
-  </div>
-</div>
-
     <h3>猫の前足と後ろ足では、指の本数は同じ？</h3>
 
 <%= form.radio_button :answer2, "O", id: "ppq-q2-o" %>
@@ -121,13 +110,6 @@
 
   <section class="ppq-question" data-step="3">
     <h2>第3問</h2>
-
-<div class="ppq-marquee">
-  <div class="ppq-marquee-track">
-    <span>PAW MASTER QUIZ ✧ 第3問 ✧ 猫の手は○、犬の手は×だよ ✧</span>
-    <span aria-hidden="true">PAW MASTER QUIZ ✧ 第3問 ✧ 猫の手は○、犬の手は×だよ ✧</span>
-  </div>
-</div>
 
     <h3>犬にも献血があり、ほかの犬の命を救うことができる？</h3>
 
@@ -150,12 +132,21 @@
     <h2>第4問</h2>
     <h3>保護犬猫を応援する方法は、里親になることだけ？</h3>
 
-    <%= form.radio_button :answer4, "O", required: true %>
-    <%= form.label :answer4, "○", value: "O" %>
+   
 
-    <%= form.radio_button :answer4, "X", required: true %>
-    <%= form.label :answer4, "×", value: "X" %>
-  </section>
+<%= form.radio_button :answer4, "O", id: "ppq-q4-o" %>
+<%= form.label :answer4_O, for: "ppq-q4-o", class: "ppq-paw-choice" do %>
+  <%= image_tag "pawpaw_quiz_cat_paw.png" %>
+  <span>○</span>
+<% end %>
+
+<%= form.radio_button :answer4, "X", id: "ppq-q4-x" %>
+<%= form.label :answer4_X, for: "ppq-q4-x", class: "ppq-paw-choice" do %>
+  <%= image_tag "pawpaw_quiz_dog_paw.png" %>
+  <span>×</span>
+<% end %>
+
+</section>
 
   <hr>
 
@@ -163,13 +154,20 @@
     <h2>第5問</h2>
     <h3>犬は人間のように夢を見ることがある？</h3>
 
-    <%= form.radio_button :answer5, "O", required: true %>
-    <%= form.label :answer5, "○", value: "O" %>
+    
+<%= form.radio_button :answer5, "O", id: "ppq-q5-o" %>
+<%= form.label :answer5_O, for: "ppq-q5-o", class: "ppq-paw-choice" do %>
+  <%= image_tag "pawpaw_quiz_cat_paw.png" %>
+  <span>○</span>
+<% end %>
 
-    <%= form.radio_button :answer5, "X", required: true %>
-    <%= form.label :answer5, "×", value: "X" %>
-  </section>
+<%= form.radio_button :answer5, "X", id: "ppq-q5-x" %>
+<%= form.label :answer5_X, for: "ppq-q5-x", class: "ppq-paw-choice" do %>
+  <%= image_tag "pawpaw_quiz_dog_paw.png" %>
+  <span>×</span>
+<% end %>
 
+</section>
   <hr>
 
  
@@ -223,10 +221,15 @@
       prev.hidden = current === 0;
       next.hidden = current === questions.length - 1;
       submit.hidden = current !== questions.length - 1;
+document.querySelector(".ppq-cat-area")?.classList.toggle("ppq-hat-on", current >= 2);
+document.querySelector(".ppq-cat-area")?.classList.toggle("ppq-bow-on", current >= 3);
+document.querySelector(".ppq-cat-area")?.classList.toggle("ppq-cape-on", current >= 4);
+
+
 
       document
         .querySelector(".ppq-cat-area")
-        ?.classList.toggle("ppq-glasses-on", current === 1);
+       ?.classList.toggle("ppq-glasses-on", current >= 1);
     }
 
     // ラジオボタンを選んだらキラキラして次へ（第5問は送信へ）

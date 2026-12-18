@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap');
+
+/* ページ全体 */
+
+body:has(.ppn-page) {
+  margin: 0;
+}
+
+.ppn-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #92BFB1;
+  color: #694A38;
+  font-family: "Zen Maru Gothic", sans-serif;
+}
+
+.ppn-page * {
+  box-sizing: border-box;
+}
+
+/* 最上部のキャッチコピー */
+
+.ppn-ticker {
+  background: #F4AC45;
+  color: #694A38;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  padding: 11px 20px;
+}
+
+/* メインエリア */
+
+.ppn-main {
+  flex: 1;
+  padding: 30px 6% 80px;
+}
+
+/* ロゴ */
+
+.ppn-logo {
+  display: inline-block;
+  font-family: "Dela Gothic One", sans-serif;
+  color: #694A38;
+  font-size: 35px;
+  letter-spacing: -2px;
+  text-decoration: none;
+}
+
+/* ページタイトル */
+
+.ppn-title {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(28px, 4.2vw, 58px);
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 55px 0 30px;
+}
+
+/* カテゴリー切り替え */
+
+.ppn-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.ppn-nav a {
+  color: #694A38;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid #694A38;
+  padding-bottom: 4px;
+}
+
+/* お知らせ一覧 */
+
+.ppn-news-list {
+  display: grid;
+  gap: 24px;
+}
+
+/* クリーム色の四角い投稿カード */
+
+.ppn-news-card {
+  background: #FFF8EF;
+  border: 1px solid #8F7461;
+  border-radius: 0;
+  padding: 30px 35px;
+}
+
+/* 投稿本文 */
+
+.ppn-news-body {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.ppn-news-body p {
+  margin: 0 0 18px;
+}
+
+/* 投稿日 */
+
+.ppn-news-date {
+  font-size: 13px;
+  font-weight: 500;
+  margin: 10px 0 20px;
+}
+
+/* ボタンの配置 */
+
+.ppn-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.ppn-card-actions form {
+  margin: 0;
+}
+
+/* 黄色のいいねボタン */
+
+.ppn-like {
+  background: #F4AC45;
+  color: #694A38;
+  border: none;
+  border-radius: 40px;
+  padding: 12px 24px;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.ppn-like:hover {
+  background: #694A38;
+  color: #FFF8EF;
+}
+
+.ppn-liked {
+  background: #694A38;
+  color: #FFF8EF;
+}
+
+/* 編集・削除 */
+
+.ppn-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ppn-edit-actions a,
+.ppn-edit-actions button,
+.ppn-cafe-link a {
+  color: #694A38;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.ppn-edit-actions button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* 新規投稿リンク（仮） */
+
+.ppn-create {
+  text-align: right;
+  margin-top: 30px;
+}
+
+.ppn-create a {
+  color: #694A38;
+  font-weight: 700;
+}
+
+/* フッター */
+
+.ppn-footer {
+  background: #694A38;
+  color: #FFF8EF;
+  padding: 14px 35px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+/* スマホ対応 */
+
+@media (max-width: 600px) {
+  .ppn-main {
+    padding: 25px 6% 50px;
+  }
+
+  .ppn-news-card {
+    padding: 22px;
+  }
+
+  .ppn-title {
+    margin-top: 35px;
+  }
+}
