@@ -215,3 +215,27 @@ body:has(.ppn-page) {
     margin-top: 35px;
   }
 }
+.ppn-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ppn-nav .ppn-create-button {
+  margin-left: auto;
+  background: #F4AC45;
+  color: #694A38;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.ppn-nav .ppn-create-button:hover {
+  background: #694A38;
+  color: #FFF8EF;
+  transform: translateY(-3px);
+}

@@ -11,8 +11,11 @@
   <div class="ppq-header-main">
     <%= link_to "pAwpAw", root_path, class: "ppq-logo" %>
 
+  <div class="ppq-progress">
+    <span id="ppq-progress-text">Q1 / 5</span>
+  </div>
     <div class="ppq-header-title">
-      <h1>PAWマスタークイズ</h1>
+<h1>QUIZ CHALLENGE</h1>
 
       <p class="ppq-intro">
         犬猫のこと、どれくらい知ってる？ 全5問の○×クイズに挑戦！
@@ -38,9 +41,6 @@
 
 <%= form_with model: @quiz do |form| %>
 
-  <div class="ppq-progress">
-    <span id="ppq-progress-text">Q1 / 5</span>
-  </div>
 
   <div class="ppq-cat-area">
  
@@ -59,11 +59,6 @@
 
 </div> <!-- ppq-cat-area を閉じる -->
 
-<div class="ppq-dog-area">
-  <div class="ppq-dog-placeholder">
-    ここに犬ちゃん 🐶
-  </div>
-</div>
 <section class="ppq-question" data-step="1">
    
 <h2>第1問</h2>
@@ -232,70 +227,112 @@ document.querySelector(".ppq-cat-area")?.classList.toggle("ppq-cape-on", current
        ?.classList.toggle("ppq-glasses-on", current >= 1);
     }
 
-    // ラジオボタンを選んだらキラキラして次へ（第5問は送信へ）
-    document.querySelectorAll('.ppq-question input[type="radio"]').forEach((radio) => {
-      radio.addEventListener("click", () => {
-        if (transitioning) return;
-        transitioning = true;
+   // 回答時の魔法のアニメーション
+document.querySelectorAll('.ppq-question input[type="radio"]').forEach((radio) => {
+  radio.addEventListener("click", () => {
+    if (transitioning) return;
+    transitioning = true;
 
-        const paw = radio.nextElementSibling;
-        if (paw) {
-          const rect = paw.getBoundingClientRect();
+    const selectedStep =
+      Number(radio.closest(".ppq-question").dataset.step) - 1;
 
-          for (let i = 0; i < 10; i++) {
-            const sparkle = document.createElement("span");
-            sparkle.textContent = ["✦", "✧", "✷"][i % 3];
+    const isFinal = selectedStep === questions.length - 1;
+    const paw = radio.nextElementSibling;
 
-            const angle = (Math.PI * 2 * i) / 10;
-            const distance = 65 + (i % 3) * 20;
+    if (paw) {
+      const rect = paw.getBoundingClientRect();
+      const count = isFinal ? 72 : 24;
 
-            Object.assign(sparkle.style, {
-              position: "fixed",
-              left: `${rect.left + rect.width / 2}px`,
-              top: `${rect.top + rect.height / 2}px`,
-              color: ["#F4AC45", "#FFF8EF", "#982B3E"][i % 3],
-              fontSize: "28px",
-              pointerEvents: "none",
-              zIndex: "9999"
-            });
+      for (let i = 0; i < count; i++) {
+        const sparkle = document.createElement("span");
 
-            document.body.appendChild(sparkle);
+        sparkle.textContent = ["✦", "✧", "✷", "◆", "★"][i % 5];
 
-            const animation = sparkle.animate(
-              [
-                { transform: "translate(-50%, -50%) scale(0.2)", opacity: 0 },
-                { transform: "translate(-50%, -50%) scale(1)", opacity: 1, offset: 0.2 },
-                {
-                  transform: `translate(-50%, -50%) translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(0.5)`,
-                  opacity: 0
-                }
-              ],
-              { duration: 850, easing: "ease-out" }
-            );
+        const angle = Math.PI * 2 * i / count;
 
-            animation.onfinish = () => sparkle.remove();
+        const distance = isFinal
+          ? 180 + Math.random() * 420
+          : 70 + Math.random() * 100;
+
+        const centerX = isFinal && i >= 36
+          ? window.innerWidth / 2
+          : rect.left + rect.width / 2;
+
+        const centerY = isFinal && i >= 36
+          ? window.innerHeight / 2
+          : rect.top + rect.height / 2;
+
+        Object.assign(sparkle.style, {
+          position: "fixed",
+          left: `${centerX}px`,
+          top: `${centerY}px`,
+          color: [
+            "#F4AC45",
+            "#FFF8EF",
+            "#982B3E",
+            "#F4AC45",
+            "#FFFFFF"
+          ][i % 5],
+          fontSize: `${16 + Math.random() * (isFinal ? 38 : 24)}px`,
+          pointerEvents: "none",
+          zIndex: "9999"
+        });
+
+        document.body.appendChild(sparkle);
+
+        const animation = sparkle.animate(
+          [
+            {
+              transform: "translate(-50%, -50%) scale(0)",
+              opacity: 0
+            },
+            {
+              transform: "translate(-50%, -50%) scale(1.3)",
+              opacity: 1,
+              offset: 0.15
+            },
+            {
+              transform: `
+                translate(-50%, -50%)
+                translate(
+                  ${Math.cos(angle) * distance}px,
+                  ${Math.sin(angle) * distance}px
+                )
+                rotate(${Math.random() * 360}deg)
+                scale(0.4)
+              `,
+              opacity: 0
+            }
+          ],
+          {
+            duration: isFinal ? 1350 : 850,
+            delay: isFinal ? Math.random() * 200 : 0,
+            easing: "cubic-bezier(0.15, 0.7, 0.3, 1)",
+            fill: "both"
           }
-        }
+        );
 
-        const selectedStep = Number(radio.closest(".ppq-question").dataset.step) - 1;
+        animation.onfinish = () => sparkle.remove();
+      }
+    }
 
-        setTimeout(() => {
-          if (current !== selectedStep) {
-            transitioning = false;
-            return;
-          }
+    setTimeout(() => {
+      if (current !== selectedStep) {
+        transitioning = false;
+        return;
+      }
 
-          if (selectedStep < questions.length - 1) {
-            current = selectedStep + 1;
-            showQuestion();
-            transitioning = false;
-          } else {
-            transitioning = false;
-            submit.click();
-          }
-        }, 900);
-      });
-    });
+      if (selectedStep < questions.length - 1) {
+        current = selectedStep + 1;
+        showQuestion();
+        transitioning = false;
+      } else {
+        transitioning = false;
+        submit.click();
+      }
+    }, isFinal ? 1650 : 900);
+  });
+});
 
     next.addEventListener("click", () => {
       const selected = questions[current].querySelector('input[type="radio"]:checked');

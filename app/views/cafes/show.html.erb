@@ -10,16 +10,17 @@
   <header class="ppd-hero">
     <div class="ppd-hero-top">
       <%= link_to "pAwpAw", root_path, class: "ppd-logo" %>
-      <span class="ppd-issue">CAFE 01</span>
-    </div>
+<span class="ppd-issue">
+  CAFE <%= format("%02d", Cafe.where("id <= ?", @cafe.id).count) %>
+</span>    </div>
 
     <div class="ppd-hero-layout">
       <div class="ppd-hero-copy">
         <h1><%= @cafe.name %></h1>
 
-        <p class="ppd-hero-subtitle">
-          <%= simple_format(@cafe.description.presence || "紹介文はまだ登録されていません。") %>
-        </p>
+      <div class="ppd-hero-subtitle">
+  <%= simple_format(@cafe.description.presence || "紹介文はまだ登録されていません。") %>
+</div>
       </div>
     </div>
   </header>
@@ -44,8 +45,7 @@
           </div>
 
           <div class="ppd-info-row">
-            <dt>営業時間・活動時間</dt>
-            <dd>
+<dt>営業時間<br>活動時間</dt>            <dd>
               <%= simple_format(@cafe.opening_hours.presence || "未登録") %>
             </dd>
           </div>
@@ -68,25 +68,36 @@
 
       </div>
 
-     <div class="ppd-info-photo">
+   <div class="ppd-info-photo">
 
   <% if @cafe.exterior_images.attached? %>
-    <% @cafe.exterior_images.each do |image| %>
-      <%= image_tag image, alt: "#{@cafe.name}の外観写真" %>
+    <% images = @cafe.exterior_images.to_a %>
+    <% images = images.reverse if @cafe.id == 4 %>
+
+    <% images.each do |image| %>
+      <%= image_tag image,
+          alt: "#{@cafe.name}の外観・内観写真",
+          loading: "lazy" %>
     <% end %>
   <% end %>
 
 </div>
     </div>
-  </section>
+  <% if @cafe.id == 3 %>
+  <%= image_tag "cafe_photos/kaori_cat.png",
+      class: "ppd-info-cat" %>
+<% elsif @cafe.id == 4 %>
+  <%= image_tag "cafe_photos/kizuna_dog.png",
+      class: "ppd-info-cat ppd-info-dog" %>
+<% end %>
+</section>
 
-  <!-- 団体の紹介 -->
-  <section class="ppd-about">
-    <div class="ppd-about-bubble">
-      <h2>団体紹介</h2>
-      <%= simple_format(@cafe.description.presence || "紹介文はまだ登録されていません。") %>
-    </div>
-  </section>
+<!-- 団体の紹介 -->
+ <section class="ppd-about">
+  <div class="ppd-about-bubble">
+    <%= simple_format(@cafe.description.presence || "紹介文はまだ登録されていません。") %>
+  </div>
+</section>
 
   <!-- CAT PORTRAITS -->
   <section class="ppd-cat-gallery">
@@ -96,7 +107,7 @@
 
     <h2>この子たちに、会えるかも。</h2>
 
-    <div class="ppd-cat-grid">
+<div class="ppd-cat-grid <%= 'ppd-dog-grid' if @cafe.id == 4 %>">
 
   <% existing_images = @cafe.cat_images.present? ? JSON.parse(@cafe.cat_images) : [] %>
 
@@ -104,13 +115,53 @@
 
   <% if all_cat_images.any? %>
 
-    <% all_cat_images.each_with_index do |image, index| %>
-      <figure class="ppd-cat-photo">
-        <%= image_tag image,
-            alt: "#{@cafe.name}の猫ちゃん #{index + 1}",
-            loading: "lazy" %>
-      </figure>
-    <% end %>
+   <%
+  profiles = {
+    "cat_01.png" => ["小太郎", "店長"],
+    "cat_02.png" => ["ごーじゃす", "右目瞑ると♡"],
+    "cat_03.png" => ["ひまわり", "撫でられるのだいすき⭐︎"],
+    "cat_04.png" => ["じゃもか", "シャーは挨拶。奄美大島で捕獲⭐︎"],
+    "cat_05.png" => ["アビ", "副店長！"],
+    "cat_06.png" => ["みもざ", "人慣れ抜群！"],
+    "cat_07.png" => ["あずきばあ", "手足短い⭐︎"],
+    "cat_08.png" => ["あやめ", "屋久島から来ました♩"],
+
+    "dog_01.png" => ["ユータン", "優しい優しい繁殖犬！"],
+    "dog_02.png" => ["ショウ", "ダイエット中♩"],
+    "dog_03.png" => ["バナナ", "いつも体がかゆい（！？）"],
+    "dog_04.png" => ["ダイ", "お散歩上手！"],
+    "dog_05.png" => ["ジュン", "片目不自由さん。"],
+    "dog_06.png" => ["オト", "左目ドライアイ⭐︎"],
+    "dog_07.png" => ["パイン", "立派な看板犬！"],
+    "dog_08.png" => ["ビター", "少しビビりな性格！"],
+    "dog_09.png" => ["メメ", "お姫様のように可愛がられたい。"],
+    "dog_10.png" => ["シンバ", "独占欲高め！"],
+    "dog_11.png" => ["オレオ", "食い意地がすごい！"],
+    "dog_12.png" => ["ポケコ", "独占欲強めなお嬢♡"],
+    "dog_13.png" => ["ユイ", "かまってちゃん！"]
+  }
+
+  columns = @cafe.name.include?("キズナ") ? 5 : 4
+%>
+
+<% all_cat_images.each_with_index do |image, index| %>
+
+  <% filename = image.is_a?(String) ? File.basename(image) : image.filename.to_s %>
+  <% name, feature = profiles.fetch(filename, ["", ""]) %>
+
+<figure class="ppd-cat-photo <%= 'ppd-photo-edge' if index % columns >= 3 %>" tabindex="0">
+    <%= image_tag image,
+        alt: "#{@cafe.name}の動物 #{index + 1}",
+        loading: "lazy" %>
+
+    <figcaption class="ppd-animal-profile">
+      <h3><%= name.presence || "名前は確認中" %></h3>
+      <p><%= feature.presence || "プロフィール準備中" %></p>
+    </figcaption>
+
+  </figure>
+
+<% end %>
 
   <% else %>
     <p>現在、掲載している写真はありません。</p>
@@ -124,8 +175,9 @@
   <section class="ppd-news">
     <h2>この団体からのお知らせ</h2>
 
-    <%= link_to "お知らせ・投稿を作成する",
-        new_tweet_path(cafe_id: @cafe.id, category: "cafe") %>
+  <%= link_to "＋ お知らせ・投稿を作成する",
+    new_tweet_path(cafe_id: @cafe.id, category: "cafe"),
+    class: "ppd-news-create" %>
 
     <% cafe_tweets = @cafe.tweets.where(category: "cafe").order(created_at: :desc) %>
 
@@ -154,7 +206,3 @@
       <p>現在、この団体からのお知らせはありません。</p>
     <% end %>
   </section>
-
-  <%= link_to "団体一覧に戻る", cafes_path %>
-
-</div>

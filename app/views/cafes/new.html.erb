@@ -1,10 +1,19 @@
+<%= stylesheet_link_tag "pawpaw_cafe_new", "data-turbo-track": "reload" %>
 <div class="cafe-new-page">
 
-  <div class="cafe-new-header">
-    <p>pAwpAw</p>
-    <h1>新しい猫カフェを登録</h1>
-    <p>お気に入りの猫カフェをみんなに紹介しよう。</p>
-  </div>
+ <div class="pp-ticker">
+  その「好き」が、彼らの幸せに。
+</div>
+
+<header class="pp-header">
+  <%= link_to "pAwpAw", root_path, class: "pp-logo" %>
+</header>
+
+<div class="cafe-new-header">
+  <h1>新しいカフェ・団体を登録</h1>
+  <p>お気に入りの保護犬猫カフェをみんなに紹介しよう。</p>
+  <%= image_tag "cafe_new_dog.png", class: "cafe-new-dog" %>
+</div>
 
   <%= form_with model: @cafe,
         url: cafes_path,
@@ -68,7 +77,6 @@
 
       <div class="form-group">
         <%= f.label :exterior_images, "① 外観写真" %>
-        <p>詳細ページの基本情報の横に掲載します。</p>
 
         <%= f.file_field :exterior_images,
               multiple: true,
@@ -77,7 +85,6 @@
 
       <div class="form-group">
         <%= f.label :uploaded_cat_images, "② 猫の写真" %>
-        <p>「この子たちに、会えるかも。」に掲載します。</p>
 
         <%= f.file_field :uploaded_cat_images,
               multiple: true,
@@ -92,6 +99,9 @@
 
   <% end %>
 
-  <%= link_to "カフェ一覧に戻る", cafes_path %>
+<%= link_to "← カフェ一覧に戻る", cafes_path,
+    class: "cafe-new-back" %>
 
-</div>
+<footer class="pp-footer">
+  © 2026 pAwpAw
+</footer>

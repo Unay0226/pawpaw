@@ -280,3 +280,52 @@ body:has(.ppc-page) {
     height: 240px;
   }
 }
+.ppc-page .ppc-cafe-photo {
+  height: 300px;
+  overflow: hidden;
+  display: block;
+}
+
+.ppc-page .ppc-cafe-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+object-position: center 50%;}
+
+.ppc-page .ppc-cafe-info {
+  position: relative;
+  background: white;
+}
+
+@media (max-width: 800px) {
+  .ppc-page .ppc-cafe-photo {
+    height: 240px;
+  }
+}
+.pp-cafe-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #F5AC45;
+  color: #654735;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-bottom: 25px;
+  transition: background-color 0.3s,
+              color 0.3s,
+              transform 0.3s;
+}
+
+.pp-cafe-add-button:visited {
+  color: #654735;
+}
+
+.pp-cafe-add-button:hover {
+  background-color: #654735;
+  color: #FCF6ED;
+  transform: translateY(-3px);
+}

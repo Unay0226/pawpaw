@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap');
+
+html:has(.ppa-page),
+body:has(.ppa-page) {
+  margin: 0;
+  background: white;
+}
+
+.ppa-page,
+.ppa-page * {
+  box-sizing: border-box;
+}
+
+.ppa-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    to right,
+    #F4AC45 50%,
+    #92BFB1 50%
+  );
+  color: #694A38;
+  font-family: "Zen Maru Gothic", sans-serif;
+}
+
+.ppa-ticker {
+  background: #694A38;
+  color: #FFF8EF;
+  text-align: center;
+  padding: 11px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* ロゴ */
+.ppa-header {
+  padding: 25px 6%;
+}
+
+.ppa-logo {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 35px;
+  letter-spacing: -2px;
+  color: #694A38;
+  text-decoration: none;
+}
+
+/* 左右のレイアウト */
+.ppa-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 10%;
+  padding: 40px 6% 70px;
+}
+
+.ppa-visual h1 {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(32px, 4vw, 65px);
+  font-weight: 400;
+  margin: 0;
+  color: #694A38;
+}
+
+.ppa-art {
+  width: 135%;
+  max-width: none;
+  height: 620px;
+  object-fit: contain;
+  margin-top: 5px;
+}
+
+/* フォーム */
+.ppa-card {
+  background: #FFF8EF;
+  border: 1px solid #694A38;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 45px;
+}
+
+.ppa-card h2 {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  color: #694A38;
+  margin: 0 0 35px;
+}
+
+.ppa-field {
+  margin-bottom: 25px;
+}
+
+.ppa-field label {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.ppa-field input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #694A38;
+  background: white;
+  color: #694A38;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.ppa-field input:focus {
+  outline: 2px solid #92BFB1;
+}
+
+.ppa-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.ppa-hint {
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.ppa-error {
+  color: #982B3E;
+}
+
+/* ボタン */
+.ppa-submit {
+  width: 100%;
+  border: none;
+  border-radius: 50px;
+  background: #F4AC45;
+  color: #694A38;
+  padding: 16px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.ppa-submit:hover {
+  background: #694A38;
+  color: #FFF8EF;
+  transform: translateY(-3px);
+}
+
+.ppa-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.ppa-links a {
+  color: #694A38;
+  font-size: 14px;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+/* フッター */
+.ppa-footer {
+  text-align: center;
+  background: #694A38;
+  color: #FFF8EF;
+  padding: 15px;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+/* ログイン */
+.ppa-page.ppa-login-page {
+  background: #92BFB1;
+}
+
+.ppa-login-page .ppa-ticker {
+  background: #F4AC45;
+  color: #694A38;
+}
+
+/* 新規登録 */
+.ppa-page.ppa-register-page {
+  background: #F4AC45;
+}
+
+.ppa-register-page .ppa-ticker {
+  background: #982B3E;
+  color: #FFF8EF;
+}
+
+/* 写真と見出し */
+.ppa-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ppa-visual h1 {
+  align-self: flex-end;
+  margin-bottom: 10px;
+  transform: translateY(-20px);
+}
+
+.ppa-page .ppa-art {
+  width: 125%;
+  max-width: none;
+  height: 590px;
+  max-height: none;
+  object-fit: contain;
+  margin-top: 5px;
+}
+.ppa-register-page .ppa-art {
+  object-position: center bottom;
+  transform: translateY(82px);
+}

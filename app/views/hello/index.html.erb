@@ -29,6 +29,32 @@
 
       </div>
 
+<% cat_photos = (1..8).map { |n| format("cats/cat_%02d.png", n) } %>
+
+<% kizuna = Cafe.find_by(name: "保護アニマルカフェキズナ") %>
+<% dog_photos = kizuna ? kizuna.uploaded_cat_images.attachments.to_a : [] %>
+
+<% portraits = cat_photos.zip(dog_photos).flatten.compact + dog_photos.drop(cat_photos.length) %>
+
+<div class="pp-portrait-reel" aria-hidden="true">
+  <div class="pp-portrait-track">
+
+    <% 2.times do %>
+      <div class="pp-portrait-group">
+
+        <% portraits.each do |photo| %>
+          <%= image_tag photo,
+              alt: "",
+              decoding: "async",
+              class: "pp-portrait-image" %>
+        <% end %>
+
+      </div>
+    <% end %>
+
+  </div>
+</div>
+
       <a href="#diagnosis" class="pp-scroll">
         SCROLL ↓
       </a>

@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700;900&display=swap');
 
 /* カラーパレット */
@@ -262,4 +263,134 @@ background: var(--pp-brown);
   .pp-diagnosis {
     padding-bottom: 180px;
   }
+}
+
+/* 紹介文を改行させない */
+.pawpaw-home .pp-description {
+  max-width: none;
+  white-space: nowrap;
+}
+
+/* 診断ボタン */
+.pawpaw-home .pp-start-button {
+  background: #FFF8EF;
+  color: var(--pp-brown);
+}
+
+/* カーソルを合わせたとき */
+.pawpaw-home .pp-start-button:hover {
+  background: var(--pp-orange);
+  color: var(--pp-brown);
+}
+
+
+/* スマホでは文章の改行を許可 */
+@media (max-width: 768px) {
+  .pawpaw-home .pp-description {
+    white-space: normal;
+  }
+}
+/* TOPと診断の上部テロップを統一 */
+.pawpaw-home > .pp-ticker,
+.ppk-page > .ppk-header {
+  background: #694A38;
+  color: #FFF8EF;
+  height: 40px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.5;
+}
+
+/* TOPと診断のフッターを統一 */
+.pawpaw-home > .pp-footer,
+.ppk-page > .ppk-footer {
+  background: #694A38;
+  color: #FFF8EF;
+  height: 46px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  line-height: 1.5;
+}
+
+.pp-hero {
+  position: relative;
+}
+
+/* 写真を流すエリア */
+.pp-portrait-reel {
+  position: absolute;
+  top: -101px;
+  bottom: 0;
+  right: 9%;
+  width: 185px;
+  overflow: hidden;
+  z-index: 5;
+}
+
+/* 縦方向に無限ループ */
+.pp-portrait-track {
+  display: flex;
+  flex-direction: column;
+  animation: pp-portrait-flow 85s linear infinite;
+}
+
+.pp-portrait-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+/* 写真 */
+.pp-portrait-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+}
+
+/* アニメーション */
+@keyframes pp-portrait-flow {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* カーソルを合わせると一時停止 */
+.pp-portrait-reel:hover .pp-portrait-track {
+  animation-play-state: paused;
+}
+
+/* 小さい画面では文字との重なりを防ぐ */
+@media (max-width: 900px) {
+  .pp-portrait-reel {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-portrait-track {
+    animation: none;
+  }
+}
+.pp-hero {
+  overflow: visible;
 }

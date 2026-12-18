@@ -1,33 +1,123 @@
-<h1>pAwpAw お知らせ投稿</h1>
+<%= stylesheet_link_tag "pawpaw_cafe_new", "data-turbo-track": "reload" %>
 
-<%= form_for @tweet do |f| %>
+<div class="cafe-new-page tweet-new-page">
 
-  <div class="field">
-    <%= f.label :category, "お知らせの種類" %>
-    <%= f.select :category, [
-      ["保護カフェのお知らせ", "cafe"],
-      ["保護団体のお知らせ", "organization"]
-    ] %>
+  <div class="pp-ticker">
+    その「好き」が、彼らの幸せに。
   </div>
 
-  <!-- 今回追加する部分 -->
-  <div class="field">
-    <%= f.label :cafe_id, "どのカフェのお知らせ？" %>
+  <header class="pp-header">
+    <%= link_to "pAwpAw", root_path, class: "pp-logo" %>
+  </header>
 
-    <%= f.collection_select :cafe_id,
-        Cafe.order(:name),
-        :id,
-        :name,
-        { include_blank: "カフェを選択しない" } %>
-  </div>
+ <div class="cafe-new-header">
+  <h1>新しいお知らせを投稿</h1>
 
-  <div class="field">
-    <%= f.label :body, "お知らせ内容" %>
-    <%= f.text_area :body, rows: 6, cols: 50 %>
-  </div>
+  <%= image_tag "cafe_new_dog.png", class: "cafe-new-dog" %>
+</div>
 
-  <%= f.submit "お知らせを投稿する" %>
+  <%= form_for @tweet do |f| %>
 
-<% end %>
+    <% if @tweet.errors.any? %>
+      <div class="form-errors">
+        <% @tweet.errors.full_messages.each do |message| %>
+          <p><%= message %></p>
+        <% end %>
+      </div>
+    <% end %>
 
-<%= link_to "お知らせ一覧に戻る", tweets_path %>
+    <section class="form-section">
+
+      <h2>NEWS INFORMATION</h2>
+
+      <div class="form-group">
+        <%= f.label :category, "お知らせの種類" %>
+        <%= f.select :category, [
+          ["保護カフェのお知らせ", "cafe"],
+          ["保護団体のお知らせ", "organization"]
+        ] %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :cafe_id, "どのカフェのお知らせ？" %>
+
+        <%= f.collection_select :cafe_id,
+            Cafe.order(:name),
+            :id,
+            :name,
+            { include_blank: "カフェを選択しない" } %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :body, "お知らせ内容" %>
+        <%= f.text_area :body, rows: 6,
+            placeholder: "お知らせの内容を入力してください。" %>
+      </div>
+
+    </section>
+
+    <div class="form-submit">
+      <%= f.submit "お知らせを投稿する" %>
+    </div>
+
+  <% end %>
+
+  <%= link_to "← お知らせ一覧に戻る",
+      tweets_path, class: "cafe-new-back" %>
+
+  <footer class="pp-footer">
+    © 2026 pAwpAw
+  </footer>
+
+</div>
+
+<style>
+html:has(.tweet-new-page),
+body:has(.tweet-new-page) {
+  background: #FFFFFF;
+}
+
+.cafe-new-page.tweet-new-page {
+  background: #92BFB1;
+  min-height: 100vh;
+}
+
+.tweet-new-page .pp-ticker {
+  background: #F4AC45;
+  color: #694A38;
+}
+
+.tweet-new-page .pp-header,
+.tweet-new-page .cafe-new-header {
+  background: #92BFB1;
+}
+
+.tweet-new-page .form-section {
+  background: #FFF8EF;
+}
+
+.tweet-new-page .form-section h2 {
+  color: #F4AC45;
+}
+
+.tweet-new-page .form-group select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #694A38;
+  background: white;
+  color: #694A38;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.tweet-new-page .form-submit input {
+  background: #FFF8EF;
+  color: #694A38;
+}
+
+.tweet-new-page .form-submit input:hover {
+  background: #F4AC45;
+}
+
+</style>

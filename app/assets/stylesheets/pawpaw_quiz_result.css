@@ -355,3 +355,57 @@ body:has(.ppqr-page) {
     transition: none;
   }
 }
+/* 全5問の答え合わせ！を拡大 */
+.ppqr-review h2 {
+  font-size: clamp(30px, 4.2vw, 60px);
+}
+
+/* 質問と回答をひとまとまりにする */
+.ppqr-number {
+  margin-bottom: 10px;
+}
+
+.ppqr-question {
+  margin-bottom: 10px;
+}
+
+.ppqr-answers {
+  gap: 5px 18px;
+}
+
+/* 正解！・新しい発見！を拡大 */
+.ppqr-status {
+  font-size: clamp(23px, 2.3vw, 30px);
+  margin: 35px 0 6px;
+}
+
+/* 解説を読みやすく、目立たせる */
+.ppqr-explanation {
+  max-width: 720px;
+  font-size: clamp(17px, 1.8vw, 21px);
+  font-weight: 500;
+  line-height: 1.85;
+}
+
+/* 矢印を円の中央に微調整 */
+.ppqr-arrow {
+  line-height: 1;
+  padding: 0 0 4px;
+}
+
+/* 再挑戦リンクとの間に余白 */
+.ppqr-retry-link {
+  margin-top: 30px;
+}
+
+.ppqr-slide .ppqr-number,
+.ppqr-slide .ppqr-question,
+.ppqr-slide .ppqr-answers {
+  position: relative;
+  top: -15px;
+}
+
+html:has(.ppqr-page),
+body:has(.ppqr-page) {
+  background: #FFFFFF;
+}

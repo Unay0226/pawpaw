@@ -2,44 +2,49 @@
 <% content_for :title, "保護活動を知ろう | pAwpAw" %>
 <%
   defaults = [
-    {name: "CATS WELCARE", description: "オリジナルグッズの販売を通して、保護猫たちの医療費を支えるチャリティーショップ。", url: "https://catswelcare.org/goods/", animal: "cat"},
+    {name: "CATS WELCARE", description: "オリジナルグッズの販売を通して、保護猫たちの医療費を\n支えるチャリティーショップ。", url: "https://catswelcare.org/goods/", animal: "cat"},
     {name: "Small Life Protection", description: "犬猫の保護活動資金につながる、Tシャツなどのオリジナルグッズ。", url: "https://petsrescue.thebase.in/", animal: "dog"},
   ]
   shop_enabled = defined?(CharityShop) && CharityShop.table_exists?
   shops = shop_enabled ? CharityShop.order(:id) : defaults
   curator = shop_enabled && current_user && ENV["PAWPAW_CURATOR_EMAIL"].present? && current_user.email.to_s.casecmp?(ENV["PAWPAW_CURATOR_EMAIL"])
   steps = [
-    ["保護する。", "まずは、安心できる場所へ。", "行き場を失った犬猫を迎え、安全に過ごせる環境を整えます。", "", "yellow"],
-    ["ケアする。", "元気になる、お手伝い。", "健康状態を確認し、必要な診察や治療を受けられるようにします。", "", "cream"],
-    ["お世話する。", "毎日を、少しずつ。", "ごはんや清潔な環境を整え、人と暮らすことにも慣れていけるように支えます。", "", "yellow"],
-    ["家族を見つける。", "これからを、一緒に。", "犬猫と新しい家族の相性や飼育環境を確認し、安心できる出会いをつくります。", "", "cream"]
+  ["保護する。", "まずは、安心できる場所へ。", "行き場を失った犬猫を迎え、安全に過ごせる環境を\n整えます。", "activity_01.png", "yellow"],
+  ["ケアする。", "元気になる、お手伝い。", "健康状態を確認し、必要な診察や治療を受けられるようにします。", "activity_02.png", "cream"],
+  ["お世話する。", "毎日を、少しずつ。", "ごはんや清潔な環境を整え、人と暮らすことにも慣れて\nいけるように支えます。", "activity_03.png", "yellow"],
+  ["家族を見つける。", "これからを、一緒に。", "犬猫と新しい家族の相性や飼育環境を確認し、安心できる出会いをつくります。", "activity_04.png", "cream"]
   ]
 %>
 
 <div class="ppact" id="ppact" data-paw-motion-off>
   <div class="ppact-topbar">その「好き」が、彼らの幸せに。</div>
   <header class="ppact-hero">
-    <div class="ppact-shell ppact-header">
-      <%= link_to "pAwpAw", root_path, class: "ppact-logo" %>
-      <a class="ppact-header-link" href="#ppact-shopping">お買い物で応援する ↘</a>
+
+  <div class="ppact-shell ppact-header">
+    <%= link_to "pAwpAw", root_path, class: "ppact-logo" %>
+  </div>
+
+  <div class="ppact-shell ppact-hero-body">
+
+    <div class="ppact-hero-copy">
+      <h1>
+        <span class="ppact-mask">
+          <span>保護活動って、</span>
+        </span>
+        <span class="ppact-mask">
+          <span>何してるの？</span>
+        </span>
+      </h1>
     </div>
-    <div class="ppact-shell ppact-hero-body">
-      <div class="ppact-hero-copy">
-        <h1><span class="ppact-mask"><span>保護活動って、</span></span><span class="ppact-mask"><span>何してるの？</span></span></h1>
-        <p class="ppact-hero-text">新しい家族に出会うまで。<br>犬猫たちの毎日を、ちょっとのぞいてみよう。</p>
-        <a class="ppact-scroll-link" href="#ppact-story"><span aria-hidden="true">↓</span> 保護活動を知る</a>
-      </div>
-      <div class="ppact-hero-art" aria-hidden="true">
-        <div class="ppact-hero-dog">
-          <%# 写真追加時：下の行の # を消して画像ファイル名を変更 %>
-          <%#= image_tag "your_hero_dog.png", alt: "", fetchpriority: "high" %>
-        </div>
-        <div class="ppact-hero-cat">
-          <%#= image_tag "your_hero_cat.png", alt: "", fetchpriority: "high" %>
-        </div>
-      </div>
-    </div>
-  </header>
+
+    <p class="ppact-hero-text">
+      新しい家族に出会うまで。<br>
+      犬猫たちの毎日を、ちょっとのぞいてみよう。
+    </p>
+
+  </div>
+
+</header>
 
   <main>
     <section id="ppact-story" class="ppact-story">
@@ -64,8 +69,7 @@
                   <div class="ppact-scene-copy">
                     <p class="ppact-scene-subtitle"><%= subtitle %></p>
                     <h3><%= title %></h3>
-                    <p><%= desc %></p>
-                  </div>
+<p><%= safe_join(desc.split("\n"), tag.br) %></p>                  </div>
                 </div>
               </article>
             <% end %>
@@ -78,21 +82,28 @@
     <section class="ppact-shopping" id="ppact-shopping">
       <div class="ppact-shop-intro">
         <div class="ppact-shell ppact-shop-intro-layout">
-          <div class="ppact-shop-art" data-ppact-reveal>
-            <%#= image_tag "your_shopping_cat.png", alt: "", loading: "lazy" %>
-          </div>
-          <div class="ppact-shop-copy" data-ppact-reveal>
-            <h2>お買い物だって、<br>応援になる。</h2>
-            <p>里親になることだけが、支援じゃない。<br>保護団体などが販売するチャリティーグッズを選ぶことで、犬猫たちの暮らしを支えることもできます。</p>
-            <a class="ppact-pill" href="#ppact-shops">チャリティーショップを見てみる →</a>
-          </div>
-        </div>
-      </div>
+
+  <h2 class="ppact-shopping-title" data-ppact-reveal>
+    お買い物だって、<br>
+    応援になる。
+  </h2>
+
+  <div class="ppact-shop-copy" data-ppact-reveal>
+    <p>
+      里親になることだけが、支援じゃない。<br>
+      保護団体などが販売する<br>
+      チャリティーグッズを選ぶことで、<br>
+      犬猫たちの暮らしを支えることもできます。
+    </p>
+  </div>
+
+</div>
+</div>
       <div class="ppact-shell ppact-shops" id="ppact-shops">
         <div class="ppact-shops-heading" data-ppact-reveal>
-          <h2>チャリティーショップ</h2>
-          <p>pAwpAwからの紹介</p>
-        </div>
+  <p>pAwpAwからの紹介</p>
+  <h2>チャリティーショップ一覧</h2>
+</div>
         <% if shops.empty? %>
           <p>現在、掲載中のショップはありません。</p>
         <% end %>
@@ -101,15 +112,16 @@
             <% name = shop.respond_to?(:name) ? shop.name : shop[:name]; desc = shop.respond_to?(:description) ? shop.description : shop[:description]; url = shop.respond_to?(:url) ? shop.url : shop[:url]; animal = shop.respond_to?(:animal) ? shop.animal : shop[:animal] %>
             <article class="ppact-shop-card" data-ppact-reveal>
               <a href="<%= url %>" target="_blank" rel="noopener noreferrer" class="ppact-shop-link" aria-label="<%= name %>（公式サイト・新しいタブ）">
-                <div class="ppact-shop-image ppact-shop-image--<%= i % 3 %>">
-                  <%# 写真を追加するときは以下の例を使う（ファイル名を自由に変更） %>
-                  <%#= image_tag(i.zero? ? "your_shop_01.png" : "your_shop_02.png", alt: "", loading: "lazy") %>
-                  <span class="ppact-external" aria-hidden="true">↗</span>
-                </div>
-                <div class="ppact-shop-info"><h3><%= name %></h3><p><%= desc %></p><span class="ppact-visit">ショップを見る ↗</span></div>
-              </a>
-              <% if curator && shop.respond_to?(:id) %>
-                <div class="ppact-admin-actions">
+<div class="ppact-shop-info">
+  <h3><%= name %></h3>
+
+  <p><%= safe_join(desc.to_s.split("\n"), tag.br) %></p>
+
+  <span class="ppact-visit">ショップを見る ↗</span>
+</div>
+</a>
+
+<% if curator && shop.respond_to?(:id) %>               <div class="ppact-admin-actions">
                   <%= link_to "編集", edit_charity_shop_path(shop) %>
                   <%= button_to "削除", charity_shop_path(shop), method: :delete, form: { data: { turbo_confirm: "この紹介だけを削除しますか？" } } %>
                 </div>
@@ -133,7 +145,6 @@
       </div>
     </section>
   </main>
-  <footer class="ppact-footer">© 2026 pAwpAw</footer>
 </div>
 
 <style>
@@ -261,6 +272,197 @@ body:has(.ppact) { margin:0; background:#694A38; }
 }
 @media(max-width:390px){.ppact-hero-body{min-height:630px;padding-bottom:310px}.ppact-hero-art{height:315px}.ppact-header-link{max-width:110px;text-align:right}.ppact-story-nav a{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.ppact *, .ppact *::before,.ppact *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}.ppact.is-motion [data-ppact-reveal]{opacity:1;transform:none;}}
+/* ファーストビューを左右に分ける */
+.ppact-hero-copy {
+  width: 57%;
+}
+
+.ppact-hero-text {
+  position: relative;
+  z-index: 2;
+  width: 43%;
+  margin-top: 0;
+  padding-left: 3%;
+}
+
+/* 04の下の余白を縮める */
+.ppact-story {
+  padding-bottom: 20px;
+}
+
+/* チャリティーショップの見出しを左揃え */
+.ppact-shops-heading {
+  display: block;
+  text-align: left;
+}
+
+.ppact-shops-heading p {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+/* TOPに戻るリンクとの間隔 */
+.ppact-back {
+  margin-top: 28px;
+}
+
+/* スマホ対応 */
+@media (max-width: 800px) {
+  .ppact-hero-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 0;
+    gap: 30px;
+    padding: 45px 0 70px;
+  }
+
+  .ppact-hero-copy,
+  .ppact-hero-text {
+    width: 100%;
+  }
+
+  .ppact-hero-text {
+    padding-left: 0;
+    margin: 0;
+  }
+}
+/* 引っ張ったときに見える背景を白に */
+html:has(.ppact),
+body:has(.ppact) {
+  background: #FFFFFF;
+}
+
+/* お買い物のエリアをコンパクトな左右配置に */
+.ppact-shop-intro-layout {
+  grid-template-columns: 57% 43%;
+  align-items: center;
+  min-height: 0;
+  padding-block: 60px;
+}
+
+/* 左側のタイトル */
+.ppact-shopping-title {
+  font-size: clamp(37px, 4.5vw, 75px);
+  text-align: left;
+}
+
+/* 右側の紹介文 */
+.ppact-shop-copy {
+  padding-left: 3%;
+}
+
+/* ショップ一覧の背景をクリーム色に */
+.ppact-shopping,
+.ppact-shops,
+.ppact-shop-card {
+  background: var(--cream);
+}
+
+@media (max-width: 800px) {
+  .ppact-shop-intro-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .ppact-shop-copy {
+    padding-left: 0;
+  }
+}
+/* カフェ一覧とメインビジュアルを統一 */
+.ppact-hero {
+  padding: 25px 6% 100px;
+}
+
+.ppact-header {
+  width: 100%;
+  padding: 0;
+}
+
+.ppact-logo {
+  font-size: 35px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: -2px;
+}
+
+.ppact-hero-body {
+  width: 100%;
+  min-height: 0;
+  height: max(94px, clamp(62.4px, 7.8vw, 130px));
+  padding: 0;
+  margin-top: 105px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 50px;
+}
+
+.ppact-hero-copy {
+  width: auto;
+}
+
+.ppact-hero h1 {
+  font-size: clamp(36px, 4.7vw, 78px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+.ppact-hero-text {
+  width: auto;
+  padding: 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 2;
+  margin: 0 0 10px;
+}
+
+/* スマホ表示 */
+@media (max-width: 800px) {
+  .ppact-hero {
+    padding-bottom: 70px;
+  }
+
+  .ppact-hero-body {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 70px;
+    gap: 25px;
+  }
+
+  .ppact-hero-text {
+    font-size: 17px;
+  }
+}
+.ppact-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.ppact-shop-card {
+  width: 100%;
+}
+  .ppact-scene-photo img {
+  opacity: 0.75;
+}
+/* 写真を薄くする */
+.ppact-scene-photo img {
+  opacity: 0.55;
+  z-index: 1;
+}
+
+.ppact .ppact-scene-number {
+  color: #FFF8EF;
+  opacity: 0.65;
+  -webkit-text-stroke: 1px #694A38;
+  z-index: 3;
+  pointer-events: none;
+}
 </style>
 <script>
 (() => {

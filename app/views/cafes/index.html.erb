@@ -87,7 +87,8 @@
     </p>
 
     <h2>保護犬猫カフェ一覧</h2>
-    <%= link_to "新しいカフェ・団体を登録する", new_cafe_path %>
+   <%= link_to "＋ 新しいカフェ・団体を登録する",
+    new_cafe_path, class: "pp-cafe-add-button" %>
 
     <% if @cafes.any? %>
 
@@ -97,16 +98,21 @@
 
           <article class="ppc-cafe-card">
 
-            <!-- 写真は後日ここに追加 -->
-            <div class="ppc-cafe-photo">
-              PHOTO COMING SOON
-            </div>
+          <div class="ppc-cafe-photo">
+  <% if cafe.name.delete(" 　") == "小さな保護猫カフェ香" %>
+    <%= image_tag "cafe_photos/kaori_card.jpg" %>
 
+  <% elsif cafe.name.include?("キズナ") %>
+    <%= image_tag "cafe_photos/kizuna_card.jpg" %>
+
+  <% elsif cafe.exterior_images.attached? %>
+    <%= image_tag cafe.exterior_images.first %>
+
+  <% else %>
+    PHOTO COMING SOON
+  <% end %>
+</div>
             <div class="ppc-cafe-info">
-
-              <p class="ppc-cafe-label">
-                RESCUE CAFE
-              </p>
 
               <h3><%= cafe.name %></h3>
 
@@ -122,6 +128,13 @@
                   cafe_path(cafe),
                   class: "ppc-cafe-link" %>
 
+                <div class="pp-cafe-manage">
+  <%= link_to "編集", edit_cafe_path(cafe) %>
+
+  <%= button_to "削除", cafe_path(cafe),
+      method: :delete,
+      form: { data: { turbo_confirm: "本当に削除しますか？" } } %>
+</div>    
             </div>
 
           </article>

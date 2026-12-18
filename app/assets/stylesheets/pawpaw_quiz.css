@@ -634,3 +634,113 @@ transform: translateX(-50%) rotate(3deg);
 
 
 
+/* ロゴを左上に */
+.ppq-header-main .ppq-logo {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  align-self: start;
+  margin-top: 10px;
+  line-height: 1.4;
+}
+
+/* タイトルは今の中央位置を維持 */
+.ppq-header-title {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* ロゴを左上に */
+.ppq-header-main .ppq-logo {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  align-self: start;
+margin-top: 0;}
+
+/* 問題番号を対称の右上に */
+.ppq-header-main .ppq-progress {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  align-self: start;
+  padding-right: 0;
+  margin-top: 0;
+}
+
+/* タイトルの位置を維持 */
+.ppq-header-title {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.ppq-actions {
+  grid-column: 3;
+  grid-row: 2 / 4;
+  align-self: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.ppq-question .ppq-paw-choice {
+  width: 285px;
+  height: 390px;
+  bottom: -65px;
+}
+
+.ppq-paw-choice img {
+  height: 350px;
+}
+
+.ppq-paw-choice span {
+  top: 168px;
+  font-size: 44px;
+}
+
+.ppq-question input[value="O"] + .ppq-paw-choice {
+  left: calc(50% - 310px);
+}
+
+.ppq-question input[value="X"] + .ppq-paw-choice {
+  left: calc(50% + 20px);
+}
+.ppq-page form {
+  grid-template-rows: 50px auto auto;
+}
+html:has(.ppq-page),
+body:has(.ppq-page) {
+  background: #FFFFFF;
+}
+.ppq-question h3 {
+  transform: translateY(-25px);
+}
+.ppq-question .ppq-paw-choice {
+  scale: 1.25;
+  transform-origin: bottom center;
+  bottom: -120px;
+}
+/* 結果を見るボタンを非表示 */
+#ppq-submit {
+  display: none !important;
+}
+
+/* 前の問題を右側の上寄り中央に配置 */
+.ppq-actions {
+  position: absolute;
+top: 60%;
+  right: 6%;
+  width: 20%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 4;
+}
+
+/* 前の問題ボタンを大きく */
+#ppq-prev {
+  font-size: 20px;
+  padding: 18px 35px;
+}

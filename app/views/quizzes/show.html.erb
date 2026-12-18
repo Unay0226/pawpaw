@@ -12,13 +12,13 @@
   explanations = [
     "犬がしっぽを振るのは、喜んでいるときだけではないんです！緊張や不安を感じている場合もあるので、体全体の様子を観察することが大切です♩",
 
-    "実は、一般的な猫の指は前足が5本ずつ、後ろ足が4本ずつ！前足と後ろ足で本数が違うんです！まれに指が多い猫もいるんだって。",
+    "実は、一般的な猫の指は前足が5本ずつ、後ろ足が4本ずつ！\n前足と後ろ足で本数が違うんです！まれに指が多い猫もいるんだって。",
 
-    "犬も病気や手術などで輸血が必要になることがあります。健康状態などの条件を満たした献血犬が、ほかの犬の治療を支えています！",
+    "犬も病気や手術などで輸血が必要になることがあります。\n健康状態などの条件を満たした献血犬が、ほかの犬の治療を支えています！",
 
-    "里親になること以外にも、ボランティアや寄付、物資の提供、一時預かりなど、さまざまな支援方法があります！！",
+    "里親になること以外にも、ボランティアや寄付、物資の提供、\n一時預かりなど、さまざまな支援方法があります！！",
 
-    "犬も人間のように夢を見ていると考えられているそうです。もしかしたら、お散歩や遊んだ日のことを夢に見ているかもしれません♩！"
+    "犬も人間のように夢を見ていると考えられているそうです。\nもしかしたら、お散歩や遊んだ日のことを夢に見ているかもしれません♩！"
   ]
 
   answers = [
@@ -33,101 +33,162 @@
 %>
 
 <div class="ppqr-page">
-  <div class="ppqr-topbar">その「好き」が、彼らの幸せに。</div>
+
+  <div class="ppqr-topbar">
+    その「好き」が、彼らの幸せに。
+  </div>
 
   <section class="ppqr-hero">
+
     <%= link_to "pAwpAw", root_path, class: "ppqr-logo" %>
 
     <div class="ppqr-hero-inner">
       <div class="ppqr-hero-content">
+
         <h1>結果発表！</h1>
-        <p class="ppqr-score"><%= @quiz.score %> <span>/ 5 点</span></p>
-
-      <% if @quiz.result_type == "hakken" %>
-
-        <h2 class="ppqr-rank">まだまだPAWのたまご</h2>
-
-        <p class="ppqr-message">
-          犬猫の世界には、まだまだ知らない魅力がたくさん！
-          あなたのひもときはここから続く！
+        <p class="ppqr-score">
+          <%= @quiz.score %> <span>/ 5 点</span>
         </p>
 
-      <% elsif @quiz.result_type == "tankyu" %>
+        <% if @quiz.result_type == "hakken" %>
 
-        <h2 class="ppqr-rank">PAWの冒険家</h2>
+          <h2 class="ppqr-rank">まだまだPAWのたまご</h2>
 
-        <p class="ppqr-message">
-          犬猫の魅力をどんどん発掘中！
-          次は、まだまだ知らない世界も冒険してみよう！
-        </p>
+          <p class="ppqr-message">
+            犬猫の世界には、まだまだ知らない魅力がたくさん！
+            あなたのひもときはここから続く！
+          </p>
 
-      <% elsif @quiz.result_type == "monoshiri" %>
+        <% elsif @quiz.result_type == "tankyu" %>
 
-        <h2 class="ppqr-rank">優秀なPAWの伝道師</h2>
+          <h2 class="ppqr-rank">PAWの冒険家</h2>
 
-        <p class="ppqr-message">
-          犬猫の知識が豊富なあなた！
-          その好きや知ってるを、
-          誰かに伝えるきっかけにしてみよう！
-        </p>
+          <p class="ppqr-message">
+            犬猫の魅力をどんどん発掘中！
+            次は、まだまだ知らない世界も冒険してみよう！
+          </p>
 
-      <% end %>
+        <% elsif @quiz.result_type == "monoshiri" %>
+
+          <h2 class="ppqr-rank">優秀なPAWの伝道師</h2>
+
+          <p class="ppqr-message">
+            犬猫の知識が豊富なあなた！
+            その好きや知ってるを、
+            誰かに伝えるきっかけにしてみよう！
+          </p>
+
+        <% end %>
+
       </div>
 
-<%= image_tag "pawpaw_quiz_dog.png", class: "ppqr-hero-cat", alt: "クイズの案内役のワンちゃん" %>    </div>
+      <%= image_tag "pawpaw_quiz_dog.png",
+          class: "ppqr-hero-cat",
+          alt: "クイズの案内役のワンちゃん" %>
+
+    </div>
   </section>
 
   <section class="ppqr-review" aria-labelledby="ppqr-review-heading">
+
     <h2 id="ppqr-review-heading">全5問の答え合わせ！</h2>
 
-    <div class="ppqr-carousel" data-quiz-review role="region" aria-label="答え合わせ">
-      <button type="button" class="ppqr-arrow ppqr-prev" aria-label="前の問題へ" hidden disabled>←</button>
+    <div class="ppqr-carousel"
+         data-quiz-review
+         role="region"
+         aria-label="答え合わせ">
+
+      <button type="button"
+              class="ppqr-arrow ppqr-prev"
+              aria-label="前の問題へ"
+              hidden disabled>←</button>
 
       <div class="ppqr-viewport">
         <div class="ppqr-track">
+
           <% questions.each_with_index do |question, i| %>
+
             <% is_correct = answers[i] == correct_answers[i] %>
+
             <article class="ppqr-slide">
-              <h3 class="ppqr-number">Q<%= i + 1 %> / <%= questions.length %></h3>
+
+              <h3 class="ppqr-number">
+                Q<%= i + 1 %> / <%= questions.length %>
+              </h3>
+
               <p class="ppqr-question"><%= question %></p>
 
               <div class="ppqr-answers">
-                <span>あなたの回答：<strong><%= answers[i] == "O" ? "○" : "×" %></strong></span>
-                <span>正解：<strong><%= correct_answers[i] == "O" ? "○" : "×" %></strong></span>
+
+                <span>
+                  あなたの回答：
+                  <strong><%= answers[i] == "O" ? "○" : "×" %></strong>
+                </span>
+
+                <span>
+                  正解：
+                  <strong><%= correct_answers[i] == "O" ? "○" : "×" %></strong>
+                </span>
+
               </div>
 
               <p class="ppqr-status <%= is_correct ? "ppqr-correct" : "ppqr-discovery" %>">
                 <%= is_correct ? "正解！" : "新しい発見！" %>
               </p>
+<p class="ppqr-explanation">
+  <%= safe_join(explanations[i].split("\n"), tag.br) %>
+</p>
+              
 
-              <p class="ppqr-explanation"><%= explanations[i] %></p>
             </article>
+
           <% end %>
+
         </div>
       </div>
 
-      <button type="button" class="ppqr-arrow ppqr-next" aria-label="次の問題へ" hidden>→</button>
-      <span class="ppqr-sr-only" data-review-live aria-live="polite"></span>
+      <button type="button"
+              class="ppqr-arrow ppqr-next"
+              aria-label="次の問題へ"
+              hidden>→</button>
+
+      <span class="ppqr-sr-only"
+            data-review-live
+            aria-live="polite"></span>
+
     </div>
   </section>
 
   <section class="ppqr-recommend">
+
     <h2>もっと犬猫たちのことを<br>知ってみよう！</h2>
 
     <div class="ppqr-recommend-content">
-      <p>犬猫たちを支える活動は、まだまだたくさんあります！<br>あなたにもできること、探してみませんか？</p>
-      <%= link_to "保護活動をもっと知る！ →", activities_path, class: "ppqr-primary-button" %>
-      <%= link_to "もう一度クイズに挑戦する", new_quiz_path, class: "ppqr-retry-link" %>
+
+      <p>
+        犬猫たちを支える活動は、まだまだたくさんあります！<br>
+        あなたにもできること、探してみませんか？
+      </p>
+
+      <%= link_to "保護活動をもっと知る！ →",
+          activities_path,
+          class: "ppqr-primary-button" %>
+
+      <%= link_to "もう一度クイズに挑戦する",
+          new_quiz_path,
+          class: "ppqr-retry-link" %>
+
     </div>
+
   </section>
 
-  <footer class="ppqr-footer">© 2026 pAwpAw</footer>
 </div>
 
 <script>
   (() => {
     function initializeQuizReview() {
       const carousel = document.querySelector("[data-quiz-review]");
+
       if (!carousel || carousel.pawReviewInitialized) return;
 
       const track = carousel.querySelector(".ppqr-track");
@@ -135,9 +196,11 @@
       const prev = carousel.querySelector(".ppqr-prev");
       const next = carousel.querySelector(".ppqr-next");
       const live = carousel.querySelector("[data-review-live]");
+
       if (!track || !slides.length || !prev || !next || !live) return;
 
       carousel.pawReviewInitialized = true;
+
       let current = 0;
 
       carousel.classList.add("ppqr-is-ready");
@@ -145,6 +208,7 @@
 
       function showQuestion(index, announce = true) {
         current = Math.max(0, Math.min(slides.length - 1, index));
+
         track.style.transform = "translateX(-" + (current * 100) + "%)";
 
         slides.forEach((slide, i) => {
@@ -155,7 +219,8 @@
         next.disabled = current === slides.length - 1;
 
         if (announce) {
-          live.textContent = "第" + (current + 1) + "問 / 全" + slides.length + "問";
+          live.textContent =
+            "第" + (current + 1) + "問 / 全" + slides.length + "問";
         }
       }
 
@@ -165,16 +230,19 @@
       carousel.addEventListener("keydown", (event) => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();
-          showQuestion(current + (event.key === "ArrowRight" ? 1 : -1));
+
+          showQuestion(
+            current + (event.key === "ArrowRight" ? 1 : -1)
+          );
         }
       });
 
       showQuestion(0, false);
     }
 
-    // Turboでの画面遷移にも対応。イベントを重複登録しない。
     if (!window.pawpawQuizReviewListener) {
       document.addEventListener("turbo:load", initializeQuizReview);
+
       window.pawpawQuizReviewListener = true;
     }
 

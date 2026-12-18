@@ -1,7 +1,6 @@
 Rails.application.routes.draw do
   
-resources :cafes, only: [:index, :new, :create, :show]
-
+resources :cafes, only: [:index, :new, :create, :show, :edit, :update, :destroy]
   devise_for :users
   
 get 'hello/index' => 'hello#index'

@@ -1,14 +1,17 @@
 <%= stylesheet_link_tag "pawpaw_karuta", "data-turbo-track": "reload" %>
+<%= stylesheet_link_tag "pawpaw_home", "data-turbo-track": "reload" %>
 
 <div class="ppk-page">
 
-  <header class="ppk-header">
-    <%= link_to "pAwpAw", root_path, class: "ppk-logo" %>
-    <p>その「好き」が、彼らの幸せに。</p>
-  </header>
+  <div class="ppk-header" data-paw-motion-off>
+    その「好き」が、彼らの幸せに。
+  </div>
 
-  <main class="ppk-main">
+ <header class="pp-header">
+  <%= link_to "pAwpAw", root_path, class: "pp-logo" %>
+</header>
 
+<main class="ppk-main">
     <% if @perfume.errors.any? %>
       <div class="ppk-errors">
         <% @perfume.errors.full_messages.each do |message| %>
@@ -28,26 +31,26 @@
     <% questions = [
       {
         theme: "好奇心",
-        title: "あなたの「もっと！」が止まらなくなるのは？",
+        title: "あなたの「もっと！」が\n止まらなくなるのは？",
         choices: {
-          "A" => "「これ面白い！」と、どんどん試したくなるとき！",
-          "B" => "「これなんで？」と、どんどん知りたくなるとき！"
+          "A" => "「これ面白い！」と、\nどんどん試したくなるとき！",
+          "B" => "「これなんで？」と、\nどんどん知りたくなるとき！"
         }
       },
       {
         theme: "人への接し方",
-        title: "友達が「ちょっと困った！」と言ってきたら？",
+        title: "友達が「ちょっと困った！」\nと言ってきたら？",
         choices: {
-          "A" => "「一緒に何かできないかな？」と、まず動いてみる！",
-          "B" => "「何があったの？」と、まずじっくり話を聞く！"
+          "A" => "「一緒に何かできないかな？」\nと、まず動いてみる！",
+          "B" => "「何があったの？」\nと、まずじっくり話を聞く！"
         }
       },
       {
         theme: "行動スタイル",
-        title: "初めてのボードゲーム！あなたなら？",
+        title: "初めてのボードゲーム！\nあなたなら？",
         choices: {
-          "A" => "「とりあえずやってみよう！」遊びながらルールを覚える！",
-          "B" => "「まずは作戦会議！」ルールを理解してから挑戦する！"
+          "A" => "「とりあえずやってみよう！」\n遊びながらルールを覚える！",
+          "B" => "「まずは作戦会議！」\nルールを理解してから挑戦する！"
         }
       }
     ] %>
@@ -64,8 +67,7 @@
           </div>
 
           <div class="ppk-reading-card">
-            <h2><%= question[:title] %></h2>
-          </div>
+<h2><%= safe_join(question[:title].split("\n"), tag.br) %></h2>          </div>
 
           <div class="ppk-answer-list">
 
@@ -75,8 +77,7 @@
                 <%= form.radio_button field, value, required: true %>
 
                 <span class="ppk-answer-letter"><%= value %></span>
-                <span class="ppk-answer-text"><%= text %></span>
-
+<span class="ppk-answer-text"><%= safe_join(text.split("\n"), tag.br) %></span>
               </label>
             <% end %>
 

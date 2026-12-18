@@ -647,3 +647,272 @@ margin: 0;
   background: #694A38;
   transform: translateY(-2px);
 }
+
+.ppd-cafe-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 35px 0;
+}
+
+.ppd-edit-button,
+.ppd-delete-button {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 50px;
+  border: none;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.ppd-edit-button {
+  background: #F5AC45;
+  color: #654735;
+}
+
+.ppd-delete-button {
+  background: #94283D;
+  color: #FCF6ED;
+}
+
+.ppd-edit-button:hover,
+.ppd-delete-button:hover {
+  transform: translateY(-3px);
+  opacity: 0.8;
+}
+.pp-cafe-manage {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+}
+
+.pp-cafe-manage form {
+  margin: 0;
+}
+
+.pp-cafe-manage a,
+.pp-cafe-manage button {
+  color: #94283D;
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+/* ファーストビューの紹介文 */
+.ppd-hero-subtitle p {
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 400;
+  color: #654735;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* 基本情報全体を少し下へ */
+.ppd-info-content {
+  position: relative;
+  top: 25px;
+}
+
+/* 吹き出しの先の猫ちゃん */
+.ppd-info {
+  position: relative;
+}
+
+.ppd-info-cat {
+  position: absolute;
+  bottom: 0;
+  left: 36%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* 吹き出しの紹介文を中央に大きく */
+.ppd-about-bubble {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.ppd-about-bubble p {
+  width: 100%;
+  max-width: none;
+  font-size: clamp(18px, 2.2vw, 32px);
+  font-weight: 700;
+  color: #654735;
+  margin: 0;
+}
+
+/* 猫ちゃん一覧の見出しを茶色に */
+.ppd-cat-gallery h2 {
+  color: #654735;
+}
+
+@media (max-width: 768px) {
+  .ppd-info-content {
+    top: 0;
+  }
+
+  .ppd-info-cat {
+    position: static;
+    display: block;
+    transform: none;
+    width: 120px;
+    margin: 0 auto;
+  }
+}
+
+/* 吹き出しの外側をクリーム色に */
+.ppd-about {
+  background: #FCF6ED;
+}
+
+/* 茶色の細い枠線 */
+.ppd-about-bubble {
+  position: relative;
+  background: #FCF6ED;
+  border: 1.5px solid #654735;
+  overflow: visible;
+}
+
+/* 吹き出しの三角部分も細い枠線に */
+.ppd-about-bubble::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 36%;
+  width: 18px;
+  height: 18px;
+  background: #FCF6ED;
+  border: none;
+  border-top: 1.5px solid #654735;
+  border-left: 1.5px solid #654735;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.ppd-about-bubble::after {
+  content: none;
+}
+
+.ppd-about-bubble {
+  width: 88%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  border-width: 1px;
+}
+
+.ppd-about-bubble::before {
+  left: 34%;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+@media (min-width: 769px) {
+  .ppd-cat-grid.ppd-dog-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.ppd-info-dog {
+  width: 220px;
+  bottom: -30;
+  left: 36%;
+}
+.ppd-info-cat.ppd-info-dog {
+  translate: 0 20px;
+}
+.ppd-news-create {
+  display: inline-block;
+  background: #FFF8EF;
+  color: #694A38;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 30px;
+  transition: 0.3s;
+}
+
+.ppd-news-create:hover {
+  background: #982B3E;
+  color: #FFF8EF;
+  transform: translateY(-3px);
+}
+.ppd-cat-photo {
+  position: relative;
+  overflow: visible;
+}
+
+.ppd-cat-photo:hover,
+.ppd-cat-photo:focus {
+  z-index: 10;
+}
+
+/* 写真の横のプロフィール */
+.ppd-animal-profile {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 15px);
+  transform: translate(10px, -50%);
+
+  width: 210px;
+  padding: 22px;
+  background: #FFF8EF;
+  color: #694A38;
+border: 0.5px solid #694A38;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: 0.25s ease;
+  z-index: 20;
+}
+
+.ppd-animal-profile h3 {
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+
+.ppd-animal-profile p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.ppd-cat-photo:hover .ppd-animal-profile,
+.ppd-cat-photo:focus .ppd-animal-profile {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+
+/* 右端の写真だけ左側に表示 */
+.ppd-photo-edge .ppd-animal-profile {
+  left: auto;
+  right: calc(100% + 15px);
+}
+
+/* スマホでは写真の下に表示 */
+@media (max-width: 800px) {
+  .ppd-cat-photo .ppd-animal-profile {
+    top: 100%;
+    left: 0;
+    right: auto;
+    width: 100%;
+  }
+
+  .ppd-cat-photo:hover .ppd-animal-profile,
+  .ppd-cat-photo:focus .ppd-animal-profile {
+    transform: none;
+  }
+}

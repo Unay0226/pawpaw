@@ -251,3 +251,67 @@ body:has(.ppk-page) {
   text-align: center;
   font-size: 13px;
 }
+
+/* ロゴの位置を修正 */
+.ppk-brand {
+  position: absolute;
+  top: 25px;
+  left: 6%;
+  z-index: 10;
+}
+
+.ppk-brand .ppk-logo {
+  position: static;
+  display: block;
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: 35px;
+  letter-spacing: -2px;
+  color: var(--brown);
+}
+
+/* 選択肢の背景色をなくす */
+.ppk-page .ppk-answer-card {
+  background: transparent;
+  border: none;
+}
+
+.ppk-answer-letter {
+  font-size: 54px;
+}
+
+/* 弾ける粒を黄色とミントに */
+.ppk-answer-card.is-popping::after {
+  box-shadow:
+    100px 0 #F4AC45,
+    -100px 0 #92BFB1,
+    0 -85px #F4AC45,
+    0 85px #92BFB1,
+    85px 65px #F4AC45,
+    -85px -65px #92BFB1,
+    85px -65px #92BFB1,
+    -85px 65px #F4AC45;
+}
+.ppk-page .ppk-main {
+  position: relative;
+}
+
+.ppk-page .ppk-brand {
+  position: absolute;
+  top: 25px;
+  left: 6%;
+}
+
+.ppk-page .ppk-brand .ppk-logo {
+  position: static;
+  font-size: 35px;
+  line-height: 1.5;
+  letter-spacing: -2px;
+}
+
+.ppk-page > .pp-header {
+  background: #FFF8EF;
+}
+
+.ppk-page > .pp-header .pp-logo {
+  color: #694A38;
+}

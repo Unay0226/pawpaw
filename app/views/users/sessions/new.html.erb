@@ -1,27 +1,66 @@
-<h2>ログイン</h2>
-<p>※登録したメールアドレスとパスワードを入力してください。</p>
+<%= stylesheet_link_tag "pawpaw_auth", "data-turbo-track": "reload" %>
 
-<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="field">
-    <h2>メール </h2><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+<div class="ppa-page ppa-login-page">
+  <div class="ppa-ticker">
+    その「好き」が、彼らの幸せに。
   </div>
 
-  <div class="field">
-    <h2>パスワード </h2><br />
-    <%= f.password_field :password, autocomplete: "off" %>
-  </div>
+  <header class="ppa-header">
+    <%= link_to "pAwpAw", root_path, class: "ppa-logo" %>
+  </header>
 
-  <% if devise_mapping.rememberable? -%>
-    <div class="field">
-      <%= f.check_box :remember_me %>
-      <h2>私を覚える</h2>
+  <main class="ppa-main">
+
+    <div class="ppa-visual">
+      <h1>おかえりなさい。</h1>
+
+<%= image_tag "paw_dog_black.png", class: "ppa-art" %>    </div>
+
+    <div class="ppa-card">
+
+      <h2>LOGIN</h2>
+
+      <% if flash[:alert].present? %>
+        <p class="ppa-error"><%= flash[:alert] %></p>
+      <% end %>
+
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+
+        <div class="ppa-field">
+          <%= f.label :email, "メールアドレス" %>
+          <%= f.email_field :email, autocomplete: "email", required: true %>
+        </div>
+
+        <div class="ppa-field">
+          <%= f.label :password, "パスワード" %>
+          <%= f.password_field :password, autocomplete: "current-password", required: true %>
+        </div>
+
+        <% if devise_mapping.rememberable? %>
+          <div class="ppa-remember">
+            <%= f.check_box :remember_me %>
+            <%= f.label :remember_me, "ログイン状態を保持する" %>
+          </div>
+        <% end %>
+
+        <%= f.submit "ログイン", class: "ppa-submit" %>
+
+      <% end %>
+
+      <div class="ppa-links">
+        <% if devise_mapping.registerable? %>
+          <%= link_to "新規会員登録はこちら", new_registration_path(resource_name) %>
+        <% end %>
+        <% if devise_mapping.recoverable? %>
+          <%= link_to "パスワードをお忘れの方", new_password_path(resource_name) %>
+        <% end %>
+      </div>
+
     </div>
-  <% end -%>
+  </main>
 
-  <div class="actions">
-    <%= f.submit "Log in" %>
-  </div>
-<% end %>
+  <footer class="ppa-footer">
+    © 2026 pAwpAw
+  </footer>
 
-<%= render "users/shared/links" %>
+</div>

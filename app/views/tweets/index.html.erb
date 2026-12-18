@@ -19,12 +19,15 @@
         お知らせ一覧
       <% end %>
     </h1>
+<nav class="ppn-nav">
+  <%= link_to "保護カフェ", tweets_path(category: "cafe") %>
+  <%= link_to "保護団体", tweets_path(category: "organization") %>
+  <%= link_to "すべてのお知らせ", tweets_path %>
 
-    <nav class="ppn-nav">
-      <%= link_to "保護カフェ", tweets_path(category: "cafe") %>
-      <%= link_to "保護団体", tweets_path(category: "organization") %>
-      <%= link_to "すべてのお知らせ", tweets_path %>
-    </nav>
+  <%= link_to "＋ 新しいお知らせを投稿する",
+      new_tweet_path(category: @category),
+      class: "ppn-create-button" %>
+</nav>
 
     <div class="ppn-news-list">
 
@@ -81,11 +84,7 @@
 
     </div>
 
-    <div class="ppn-create">
-      <%= link_to "＋ 新しいお知らせを投稿する",
-          new_tweet_path(category: @category) %>
-    </div>
-
+ 
   </main>
 
   <footer class="ppn-footer">
