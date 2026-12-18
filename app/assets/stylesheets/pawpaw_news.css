@@ -239,3 +239,8 @@ body:has(.ppn-page) {
   color: #FFF8EF;
   transform: translateY(-3px);
 }
+
+html:has(.ppn-page),
+body:has(.ppn-page) {
+  background: #FFFFFF !important;
+}

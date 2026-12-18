@@ -916,3 +916,8 @@ border: 0.5px solid #694A38;
     transform: none;
   }
 }
+
+html:has(.ppd-page),
+body:has(.ppd-page) {
+  background: #FFFFFF !important;
+}

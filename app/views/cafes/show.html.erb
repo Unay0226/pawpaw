@@ -47,8 +47,12 @@
 
           <div class="ppd-info-row">
 <dt>営業時間<br>活動時間</dt>            <dd>
-              <%= simple_format(@cafe.opening_hours.presence || "未登録") %>
-            </dd>
+<% hours = @cafe.opening_hours.presence || "未登録" %>
+<% hours = hours.sub(/[[:space:]　／]*土日/, "\n土日") if is_kizuna %>
+
+<% hours.split(/\r?\n/).each do |line| %>
+  <span style="display: block;"><%= line %></span>
+<% end %>
           </div>
 
           <div class="ppd-info-row">
